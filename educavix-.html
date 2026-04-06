@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educavix — Gestao Educacional Municipal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f2f5fb;--white:#fff;--s2:#eef1f9;--s3:#e6eaf5;
+  --border:#dde3f0;--border2:#c8d0e8;
+  --pri:#2355d4;--pri-l:#eef2ff;--pri-d:#1a3fa8;
+  --green:#15803d;--gl:#f0fdf4;
+  --yellow:#b45309;--yl:#fffbeb;
+  --red:#c81e1e;--rl:#fef2f2;
+  --purple:#6d28d9;--pl:#f5f3ff;
+  --orange:#c2410c;--ol:#fff7ed;
+  --teal:#0d7377;--tl:#f0fdfa;
+  --pink:#be185d;--pkl:#fdf2f8;
+  --text:#0c1a3a;--t2:#5a6789;--t3:#9aa3bc;
+  --r:12px;--sh:0 1px 3px rgba(0,0,0,.07),0 4px 18px rgba(0,0,0,.04);
+  --sw:236px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);height:100vh;overflow:hidden;}
+
+/* ── LOGIN ── */
+#login{display:flex;height:100vh;}
+.ll{
+  flex:1;background:linear-gradient(150deg,#0f2057 0%,#1a3fa8 50%,#2355d4 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:72px 64px;position:relative;overflow:hidden;
+}
+.ll-bg{position:absolute;inset:0;pointer-events:none;}
+.ll-bg i{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.08);}
+.ll-bg i:nth-child(1){width:480px;height:480px;top:-130px;right:-130px;}
+.ll-bg i:nth-child(2){width:280px;height:280px;top:40px;right:20px;}
+.ll-bg i:nth-child(3){width:160px;height:160px;bottom:80px;left:-40px;}
+.bmark{display:flex;align-items:center;gap:14px;margin-bottom:56px;z-index:1;}
+.bicon{width:50px;height:50px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+.bmark h1{font-size:25px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+.bmark p{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;}
+.lh{z-index:1;max-width:430px;}
+.lh h2{font-size:36px;font-weight:800;color:#fff;line-height:1.14;letter-spacing:-1px;margin-bottom:14px;}
+.lh h2 em{font-style:normal;color:#93c5fd;}
+.lh p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.65;}
+.lfeats{z-index:1;margin-top:44px;display:flex;flex-direction:column;gap:10px;}
+.lfi{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:13px;}
+.lfd{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45);flex-shrink:0;}
+
+.lr{width:480px;flex-shrink:0;background:var(--white);display:flex;align-items:center;justify-content:center;padding:52px;box-shadow:-8px 0 40px rgba(0,0,0,.09);}
+.lf{width:100%;}
+.lf h3{font-size:22px;font-weight:700;margin-bottom:4px;}
+.lf>p{font-size:13px;color:var(--t2);margin-bottom:26px;}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;}
+.rc{border:1.5px solid var(--border);border-radius:10px;padding:11px 10px;background:var(--s2);cursor:pointer;transition:all .17s;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;text-align:left;}
+.rc .ri{width:28px;height:28px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--t2);flex-shrink:0;}
+.rc:hover{border-color:var(--pri);color:var(--text);}
+.rc.on{border-color:var(--pri);background:var(--pri-l);color:var(--pri);}
+.rc.on .ri{background:var(--pri);color:#fff;}
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.field input{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:9px;background:var(--white);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .17s;}
+.field input:focus{border-color:var(--pri);}
+.lbtn{width:100%;padding:12px;background:var(--pri);border:none;border-radius:9px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-top:6px;transition:background .17s,transform .1s;}
+.lbtn:hover{background:var(--pri-d);transform:translateY(-1px);}
+
+/* ── SHELL ── */
+#app{display:none;height:100vh;flex-direction:row;}
+.sb{width:var(--sw);background:var(--white);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.sb-top{padding:17px 15px 13px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sb-ico{width:32px;height:32px;background:var(--pri);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+.sb-top strong{font-size:14px;font-weight:800;letter-spacing:-.3px;}
+.sb-top span{display:block;font-size:10px;color:var(--t3);}
+.sb-badge{margin:10px 12px 4px;padding:5px 10px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;text-align:center;}
+.sb-nav{flex:1;padding:5px 8px;overflow-y:auto;}
+.ng{margin-bottom:14px;}
+.ngl{font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--t3);padding:4px 8px;margin-bottom:3px;}
+.ni{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--t2);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all .14s;font-family:'Plus Jakarta Sans',sans-serif;}
+.ni:hover{background:var(--s2);color:var(--text);}
+.ni.on{background:var(--pri-l);color:var(--pri);font-weight:600;}
+.sb-foot{padding:12px 13px;border-top:1px solid var(--border);display:flex;align-items:center;gap:9px;}
+.sb-av{width:32px;height:32px;border-radius:50%;background:var(--s2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--t2);flex-shrink:0;}
+.sb-ui{flex:1;min-width:0;}
+.sb-un{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-ue{font-size:10px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-out{background:none;border:none;color:var(--t3);cursor:pointer;font-size:12px;padding:4px 7px;border-radius:5px;transition:all .14s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;}
+.sb-out:hover{color:var(--red);background:var(--rl);}
+
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.top{background:var(--white);border-bottom:1px solid var(--border);padding:13px 26px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.tt{font-size:15px;font-weight:700;}
+.ts{font-size:12px;color:var(--t2);margin-top:1px;}
+.tacts{display:flex;gap:8px;align-items:center;}
+.btn{padding:7px 13px;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .14s;}
+.bg{background:transparent;border:1.5px solid var(--border);color:var(--t2);}
+.bg:hover{border-color:var(--pri);color:var(--pri);}
+.bp{background:var(--pri);color:#fff;}
+.bp:hover{background:var(--pri-d);}
+.bgrn{background:var(--green);color:#fff;}
+.bgrn:hover{opacity:.9;}
+.bred{background:var(--red);color:#fff;}
+.cont{flex:1;overflow-y:auto;padding:22px 26px;}
+
+/* ── PANELS ── */
+.panel{display:none;animation:fu .22s ease;}
+.panel.on{display:block;}
+@keyframes fu{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;align-items:center;justify-content:center;}
+.modal-bg.on{display:flex;}
+.modal{background:var(--white);border-radius:var(--r);padding:28px;width:680px;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.modal-title{font-size:16px;font-weight:700;}
+.modal-close{background:none;border:none;font-size:18px;cursor:pointer;color:var(--t2);padding:4px 8px;border-radius:5px;}
+.modal-close:hover{background:var(--rl);color:var(--red);}
+
+/* STATS */
+.sr{display:grid;gap:13px;margin-bottom:16px;}
+.c4{grid-template-columns:repeat(4,1fr);}
+.c3{grid-template-columns:repeat(3,1fr);}
+.c2g{grid-template-columns:1fr 1fr;}
+.sc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:17px;box-shadow:var(--sh);}
+.sl{font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+.sv{font-size:26px;font-weight:800;font-family:'DM Mono',monospace;letter-spacing:-1px;}
+.ss{font-size:11px;color:var(--t3);margin-top:3px;}
+.ss.up{color:var(--green);}
+.ss.dn{color:var(--red);}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:14px;}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:12px;}
+.ct{font-size:14px;font-weight:700;}
+.cs{font-size:11px;color:var(--t3);margin-top:2px;}
+.ca{font-size:12px;color:var(--pri);cursor:pointer;font-weight:600;white-space:nowrap;}
+.ca:hover{text-decoration:underline;}
+
+/* TABLE */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:7px 11px;font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;border-bottom:1.5px solid var(--border);white-space:nowrap;}
+td{padding:10px 11px;border-bottom:1px solid var(--border);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--s2);}
+
+/* BADGES */
+.b{display:inline-flex;align-items:center;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap;}
+.bg2{background:var(--gl);color:var(--green);}
+.bb{background:var(--pri-l);color:var(--pri);}
+.by{background:var(--yl);color:var(--yellow);}
+.br{background:var(--rl);color:var(--red);}
+.bv{background:var(--pl);color:var(--purple);}
+.bo{background:var(--ol);color:var(--orange);}
+.bt{background:var(--tl);color:var(--teal);}
+.bk{background:var(--s2);color:var(--t2);}
+.bpk{background:var(--pkl);color:var(--pink);}
+
+/* INPUTS */
+.sel,.inp{padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;cursor:pointer;transition:border-color .14s;}
+.sel:focus,.inp:focus{border-color:var(--pri);}
+.inp[type=date]{cursor:text;}
+
+/* FORM */
+.fr{display:grid;gap:11px;margin-bottom:11px;}
+.fr2{grid-template-columns:1fr 1fr;}
+.fr3{grid-template-columns:1fr 1fr 1fr;}
+.fg label{display:block;font-size:11px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 11px;border:1.5px solid var(--border);border-radius:8px;background:var(--white);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;outline:none;resize:none;transition:border-color .14s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--pri);}
+.fg .hint{font-size:11px;color:var(--t3);margin-top:3px;}
+
+/* PRESENCA */
+.pbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+.psum{font-size:13px;color:var(--t2);margin-left:auto;}
+.arow{display:flex;align-items:center;gap:11px;padding:9px 14px;background:var(--white);border:1.5px solid var(--border);border-radius:9px;margin-bottom:6px;transition:all .13s;}
+.arow.p{border-color:#86efac;background:#f0fdf4;}
+.arow.f{border-color:#fca5a5;background:#fef2f2;}
+.an{width:26px;height:26px;border-radius:6px;background:var(--s2);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'DM Mono',monospace;flex-shrink:0;}
+.anome{flex:1;font-size:13px;font-weight:500;}
+.atog{display:flex;gap:5px;}
+.ptb{padding:4px 11px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;transition:all .12s;}
+.ptb.pon{border-color:var(--green);background:var(--gl);color:var(--green);}
+.ptb.fon{border-color:var(--red);background:var(--rl);color:var(--red);}
+
+/* NOTAS */
+.ni2{background:var(--s2);border:1.5px solid transparent;border-radius:6px;color:var(--text);font-family:'DM Mono',monospace;font-size:13px;width:60px;padding:5px 7px;text-align:center;outline:none;transition:border-color .14s;}
+.ni2:focus{border-color:var(--pri);background:var(--white);}
+.mv{font-family:'DM Mono',monospace;font-weight:700;font-size:14px;}
+.mok{color:var(--green);}.mw{color:var(--yellow);}.mf{color:var(--red);}
+
+/* DIARIO */
+.de{display:flex;gap:14px;padding:14px;border-radius:10px;border:1px solid var(--border);background:var(--white);margin-bottom:9px;transition:box-shadow .14s;}
+.de:hover{box-shadow:var(--sh);}
+.ded{width:44px;text-align:center;flex-shrink:0;}
+.dedy{font-size:22px;font-weight:800;font-family:'DM Mono',monospace;line-height:1;}
+.dedm{font-size:10px;text-transform:uppercase;color:var(--t3);font-weight:600;margin-top:2px;}
+.desep{width:1px;background:var(--border);flex-shrink:0;}
+.deb{flex:1;}
+.det{font-size:13px;font-weight:700;margin-bottom:3px;}
+.debncc{font-size:11px;color:var(--pri);font-weight:600;margin-bottom:3px;}
+.detxt{font-size:12px;color:var(--t2);line-height:1.55;margin-bottom:7px;}
+.detags{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+.dtag{padding:2px 7px;background:var(--s2);border-radius:4px;font-size:11px;color:var(--t2);font-weight:500;}
+
+/* PROG */
+.pw{display:flex;align-items:center;gap:8px;}
+.pb{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;min-width:60px;}
+.pf{height:100%;border-radius:3px;}
+.pv{font-size:12px;font-family:'DM Mono',monospace;font-weight:500;color:var(--t2);white-space:nowrap;}
+
+/* CHART */
+.bc{display:flex;align-items:flex-end;gap:10px;height:100px;}
+.bcc{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bcb{width:100%;border-radius:5px 5px 0 0;min-height:4px;}
+.bcl{font-size:10px;color:var(--t3);font-weight:500;}
+.bcv{font-size:11px;font-family:'DM Mono',monospace;color:var(--text);}
+
+/* ALERT */
+.alert{display:flex;align-items:flex-start;gap:11px;padding:12px 15px;border-radius:10px;margin-bottom:13px;}
+.aw{background:var(--yl);border:1px solid #fde68a;}
+.ab{background:var(--pri-l);border:1px solid #bfdbfe;}
+.alert p{font-size:13px;line-height:1.5;color:var(--text);}
+
+/* CALENDARIO */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px;}
+.cal-head{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px;}
+.cal-dh{font-size:11px;font-weight:700;color:var(--t2);text-align:center;padding:4px 0;}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:12px;font-weight:500;cursor:default;position:relative;transition:all .13s;}
+.cal-day.letivo{background:var(--gl);color:var(--green);}
+.cal-day.feriado{background:var(--rl);color:var(--red);}
+.cal-day.recesso{background:var(--yl);color:var(--yellow);}
+.cal-day.reuniao{background:var(--pri-l);color:var(--pri);}
+.cal-day.ferias{background:var(--s3);color:var(--t3);}
+.cal-day.fds{color:var(--t3);}
+.cal-day.hoje{ring:2px solid var(--pri);box-shadow:0 0 0 2px var(--pri);}
+.cal-day.vazio{opacity:0;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.cal-nav-btn{background:none;border:1.5px solid var(--border);border-radius:7px;padding:5px 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--t2);font-family:'Plus Jakarta Sans',sans-serif;transition:all .13s;}
+.cal-nav-btn:hover{border-color:var(--pri);color:var(--pri);}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;}
+.cl-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2);}
+.cl-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+
+/* FLUXO */
+.fstep{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;border-radius:9px;border:1px solid var(--border);background:var(--white);margin-bottom:7px;}
+.fsn{width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.fst{font-size:13px;font-weight:600;margin-bottom:2px;}
+.fsd{font-size:12px;color:var(--t2);line-height:1.5;}
+
+/* ESCALAS INFANTIL */
+.escala-aluno{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:8px;}
+.ea-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.ea-nome{font-size:13px;font-weight:600;flex:1;}
+.campo-exp{margin-bottom:10px;}
+.ce-label{font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:5px;}
+.ce-opts{display:flex;gap:5px;flex-wrap:wrap;}
+.ce-btn{padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;border:1.5px solid var(--border);background:var(--s2);color:var(--t2);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .12s;}
+.ce-btn:hover{border-color:var(--pri);}
+.ce-btn.ini{background:var(--rl);border-color:var(--red);color:var(--red);}
+.ce-btn.dev{background:var(--yl);border-color:var(--yellow);color:var(--yellow);}
+.ce-btn.con{background:var(--gl);border-color:var(--green);color:var(--green);}
+
+/* ESCRITA */
+.escrita-row{display:flex;align-items:center;padding:9px 13px;background:var(--white);border:1px solid var(--border);border-radius:9px;margin-bottom:6px;gap:10px;}
+.escrita-nome{flex:1;font-size:13px;font-weight:500;}
+.escrita-opts{display:flex;gap:4px;flex-wrap:wrap;}
+.eo-btn{padding:3px 9px;border-radius:5px;font-size:11px;font-weight:600;border:1.5px solid var(--border);background:var(--s2);color:var(--t2);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .12s;}
+.eo-btn.on{background:var(--pri-l);border-color:var(--pri);color:var(--pri);}
+
+/* CADASTRO ALUNO */
+.sec-title{font-size:13px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.sec-title:first-child{margin-top:0;}
+.checkbox-row{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;}
+.checkbox-row input[type=checkbox]{width:15px;height:15px;cursor:pointer;}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:16px;background:var(--s2);border-radius:9px;padding:4px;}
+.tab{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;transition:all .14s;border:none;background:none;font-family:'Plus Jakarta Sans',sans-serif;}
+.tab.on{background:var(--white);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08);}
+
+/* RESPONSAVEL */
+.fban{display:flex;align-items:center;gap:14px;padding:15px 18px;border-radius:var(--r);border:1.5px solid #c4b5fd;background:linear-gradient(135deg,#f5f3ff,#ede9fe);margin-bottom:16px;}
+.fbav{width:46px;height:46px;border-radius:50%;background:#ddd6fe;border:3px solid #c4b5fd;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--purple);flex-shrink:0;}
+.fbi strong{font-size:16px;font-weight:800;display:block;}
+.fbi span{font-size:12px;color:var(--purple);font-weight:500;}
+
+/* MODAL BLOQUEIO */
+.block-msg{text-align:center;padding:32px 20px;}
+.block-ico{font-size:48px;margin-bottom:16px;}
+.block-title{font-size:18px;font-weight:700;margin-bottom:8px;}
+.block-sub{font-size:13px;color:var(--t2);line-height:1.6;}
+.block-badge{display:inline-flex;padding:5px 14px;border-radius:6px;font-size:12px;font-weight:700;margin-top:12px;}
+
+hr{border:none;border-top:1px solid var(--border);margin:16px 0;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<!-- MODAL BLOQUEIO CALENDARIO -->
+<div class="modal-bg" id="modal-bloqueio">
+  <div class="modal" style="width:440px;text-align:center">
+    <div class="block-msg">
+      <div class="block-ico">🚫</div>
+      <div class="block-title" id="bl-title">Dia nao letivo</div>
+      <div class="block-sub" id="bl-sub">Nao e possivel registrar aulas nesta data.</div>
+      <div class="block-badge" id="bl-badge"></div>
+    </div>
+    <button class="btn bp" style="width:100%;margin-top:16px" onclick="closeModal('modal-bloqueio')">Entendido</button>
+  </div>
+</div>
+
+<!-- MODAL CADASTRO ALUNO -->
+<div class="modal-bg" id="modal-aluno">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">Cadastrar Aluno</div>
+      <button class="modal-close" onclick="closeModal('modal-aluno')">x</button>
+    </div>
+
+    <div class="sec-title">Dados Pessoais</div>
+    <div class="fr fr3">
+      <div class="fg"><label>Nome completo</label><input type="text" placeholder="Nome completo do aluno"></div>
+      <div class="fg"><label>Data de nascimento</label><input type="date"></div>
+      <div class="fg"><label>CPF (se houver)</label><input type="text" placeholder="000.000.000-00"></div>
+    </div>
+    <div class="fr fr3">
+      <div class="fg"><label>Matricula</label><input type="text" placeholder="2025XXX"></div>
+      <div class="fg"><label>Turma</label><select><option>3 Ano A</option><option>Creche II</option><option>Pre-escola B</option><option>EJA — Turma I</option></select></div>
+      <div class="fg"><label>Turno</label><select><option>Manha</option><option>Tarde</option><option>Noite</option><option>Integral</option></select></div>
+    </div>
+    <div class="fr fr2">
+      <div class="fg"><label>Naturalidade</label><input type="text" placeholder="Municipio / UF"></div>
+      <div class="fg"><label>Cor/Raca (IBGE)</label><select><option>-- Selecionar --</option><option>Branca</option><option>Preta</option><option>Parda</option><option>Amarela</option><option>Indigena</option></select></div>
+    </div>
+
+    <div class="sec-title">Responsavel Legal</div>
+    <div class="fr fr2">
+      <div class="fg"><label>Nome do responsavel</label><input type="text" placeholder="Nome completo"></div>
+      <div class="fg"><label>Parentesco</label><select><option>Mae</option><option>Pai</option><option>Avo/Avo</option><option>Tio/Tia</option><option>Responsavel legal</option></select></div>
+    </div>
+    <div class="fr fr3">
+      <div class="fg"><label>CPF do responsavel</label><input type="text" placeholder="000.000.000-00"></div>
+      <div class="fg"><label>Telefone principal</label><input type="text" placeholder="(00) 00000-0000"></div>
+      <div class="fg"><label>E-mail</label><input type="email" placeholder="email@email.com"></div>
+    </div>
+
+    <div class="sec-title">Necessidades Educacionais Especiais (NEE)</div>
+    <div class="fr fr2" style="margin-bottom:8px">
+      <div>
+        <div class="checkbox-row"><input type="checkbox" id="nee1"><label for="nee1">Deficiencia intelectual</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="nee2"><label for="nee2">Deficiencia fisica/motora</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="nee3"><label for="nee3">Deficiencia visual</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="nee4"><label for="nee4">Deficiencia auditiva</label></div>
+      </div>
+      <div>
+        <div class="checkbox-row"><input type="checkbox" id="nee5"><label for="nee5">Transtorno do Espectro Autista (TEA)</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="nee6"><label for="nee6">TDAH</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="nee7"><label for="nee7">Altas habilidades / Superdotacao</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="nee8"><label for="nee8">Outro transtorno — descrever abaixo</label></div>
+      </div>
+    </div>
+    <div class="fr fr2">
+      <div class="fg"><label>Laudo medico</label><select><option>Nao possui</option><option>Possui — em anexo</option><option>Em processo de obtencao</option></select></div>
+      <div class="fg"><label>Alergias / restricoes alimentares</label><input type="text" placeholder="Ex: amendoim, gluten..."></div>
+    </div>
+    <div class="fg" style="margin-bottom:11px"><label>Medicamentos em uso</label><input type="text" placeholder="Ex: Ritalina 10mg — 1 comprimido ao meio-dia"></div>
+    <div class="fg" style="margin-bottom:11px"><label>Observacoes clinicas</label><textarea rows="2" placeholder="Informacoes relevantes para o atendimento pedagogico..."></textarea></div>
+
+    <div class="sec-title">Informacoes Socioeconomicas</div>
+    <div class="fr fr3">
+      <div class="fg"><label>Programa social</label><select><option>Nao participa</option><option>Bolsa Familia</option><option>Crianca Feliz</option><option>Outro</option></select></div>
+      <div class="fg"><label>Transporte escolar</label><select><option>Nao usa</option><option>Transporte municipal</option><option>Van privada</option><option>A pe</option></select></div>
+      <div class="fg"><label>Acesso a internet em casa</label><select><option>Sim</option><option>Nao</option><option>Parcial (celular apenas)</option></select></div>
+    </div>
+    <div class="fr fr2">
+      <div class="fg"><label>Situacao de moradia</label><select><option>Casa propria</option><option>Alugada</option><option>Cedida</option><option>Area de risco</option></select></div>
+      <div class="fg"><label>Renda familiar</label><select><option>Ate 1 salario minimo</option><option>1 a 2 salarios</option><option>2 a 3 salarios</option><option>Acima de 3</option></select></div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn bg" onclick="closeModal('modal-aluno')">Cancelar</button>
+      <button class="btn bp">Salvar cadastro</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="ll">
+    <div class="ll-bg"><i></i><i></i><i></i></div>
+    <div class="bmark">
+      <div class="bicon">Ev</div>
+      <div><h1>Educavix</h1><p>Gestao Educacional Municipal</p></div>
+    </div>
+    <div class="lh">
+      <h2>Educacao publica<br>mais <em>inteligente</em><br>e conectada</h2>
+      <p>Plataforma completa para todas as modalidades: Educacao Infantil, Fundamental, EJA e Tempo Integral.</p>
+    </div>
+    <div class="lfeats">
+      <div class="lfi"><div class="lfd"></div>Caderneta adaptada por modalidade (Infantil, Fund., EJA, Integral)</div>
+      <div class="lfi"><div class="lfd"></div>BNCC integrada: Campos de Experiencia e Habilidades</div>
+      <div class="lfi"><div class="lfd"></div>Calendario letivo com bloqueio automatico</div>
+      <div class="lfi"><div class="lfd"></div>Cadastro completo com NEE e dados socioeconomicos</div>
+    </div>
+  </div>
+  <div class="lr">
+    <div class="lf">
+      <h3>Bem-vindo ao Educavix</h3>
+      <p>Selecione seu perfil para continuar</p>
+      <div class="rgrid">
+        <button class="rc on" data-role="prof-fund" onclick="setRole(this)"><div class="ri">PF</div><div><div>Prof. Fundamental</div><div style="font-size:10px;opacity:.6;font-weight:400">Caderneta com BNCC</div></div></button>
+        <button class="rc" data-role="prof-inf" onclick="setRole(this)"><div class="ri">PI</div><div><div>Prof. Infantil</div><div style="font-size:10px;opacity:.6;font-weight:400">Campos de experiencia</div></div></button>
+        <button class="rc" data-role="prof-eja" onclick="setRole(this)"><div class="ri">EJ</div><div><div>Prof. EJA</div><div style="font-size:10px;opacity:.6;font-weight:400">Semestral / EJA</div></div></button>
+        <button class="rc" data-role="admin" onclick="setRole(this)"><div class="ri">AD</div><div><div>Administrador</div><div style="font-size:10px;opacity:.6;font-weight:400">Secretaria + rede</div></div></button>
+        <button class="rc" data-role="diretor" onclick="setRole(this)"><div class="ri">DI</div><div><div>Diretor / Coord.</div><div style="font-size:10px;opacity:.6;font-weight:400">Escola + alunos</div></div></button>
+        <button class="rc" data-role="resp" onclick="setRole(this)"><div class="ri">RE</div><div><div>Responsavel</div><div style="font-size:10px;opacity:.6;font-weight:400">Acompanhe o(a) filho(a)</div></div></button>
+      </div>
+      <div class="field"><label>E-mail</label><input type="email" id="l-email" value="prof.fundamental@educavix.edu.br"></div>
+      <div class="field"><label>Senha</label><input type="password" value="••••••••"></div>
+      <button class="lbtn" onclick="doLogin()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sb">
+    <div class="sb-top">
+      <div class="sb-ico">Ev</div>
+      <div><strong>Educavix</strong><span id="sb-mun">Rede Municipal</span></div>
+    </div>
+    <div class="sb-badge" id="sb-badge"></div>
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-foot">
+      <div class="sb-av" id="sb-av">--</div>
+      <div class="sb-ui"><div class="sb-un" id="sb-name">—</div><div class="sb-ue" id="sb-email">—</div></div>
+      <button class="sb-out" onclick="doLogout()">Sair</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="top">
+      <div><div class="tt" id="tt">—</div><div class="ts" id="ts">—</div></div>
+      <div class="tacts" id="tacts"></div>
+    </div>
+    <div class="cont" id="cont">
+
+<!-- ═══════════════════════════════════════
+     PROF FUNDAMENTAL: VISAO GERAL
+════════════════════════════════════════ -->
+<div class="panel" id="p-fund-visao">
+  <div class="sr c4">
+    <div class="sc"><div class="sl">Turmas</div><div class="sv" style="color:var(--pri)">4</div><div class="ss">Fundamental I — 2025</div></div>
+    <div class="sc"><div class="sl">Alunos</div><div class="sv">112</div><div class="ss up">+5 matriculas</div></div>
+    <div class="sc"><div class="sl">Aulas hoje</div><div class="sv" style="color:var(--green)">3</div><div class="ss">2 lancadas, 1 pendente</div></div>
+    <div class="sc"><div class="sl">Ocorrencias</div><div class="sv" style="color:var(--red)">2</div><div class="ss">Esta semana</div></div>
+  </div>
+  <div class="sr c2g">
+    <div class="card">
+      <div class="ch"><div><div class="ct">Minhas Turmas</div></div><span class="ca">Ver todas</span></div>
+      <table><thead><tr><th>Turma</th><th>Disciplina</th><th>Alunos</th><th>Freq.</th></tr></thead><tbody>
+        <tr><td>3 Ano A</td><td>Matematica</td><td>32</td><td><span class="b bg2">88%</span></td></tr>
+        <tr><td>3 Ano B</td><td>Matematica</td><td>30</td><td><span class="b bg2">84%</span></td></tr>
+        <tr><td>4 Ano A</td><td>Matematica</td><td>28</td><td><span class="b by">77%</span></td></tr>
+        <tr><td>4 Ano B</td><td>Matematica</td><td>22</td><td><span class="b bg2">91%</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ct">Frequencia por Bimestre</div><div class="cs">Media de todas as suas turmas</div></div></div>
+      <div class="bc">
+        <div class="bcc"><div class="bcv">85%</div><div class="bcb" style="height:72px;background:var(--pri)"></div><div class="bcl">1 Bi</div></div>
+        <div class="bcc"><div class="bcv">88%</div><div class="bcb" style="height:85px;background:var(--pri)"></div><div class="bcl">2 Bi</div></div>
+        <div class="bcc"><div class="bcv">82%</div><div class="bcb" style="height:64px;background:var(--pri);opacity:.5"></div><div class="bcl">3 Bi</div></div>
+        <div class="bcc"><div class="bcv">—</div><div class="bcb" style="height:6px;background:var(--border)"></div><div class="bcl">4 Bi</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div><div class="ct">Agenda de Hoje — 31/03/2025</div><div class="cs"><b style="color:var(--green)">Lancada</b> = presenca + diario enviados &nbsp;|&nbsp; <b style="color:var(--yellow)">Rascunho</b> = iniciado mas nao enviado &nbsp;|&nbsp; <b style="color:var(--t2)">Pendente</b> = nenhuma acao ainda</div></div></div>
+    <table><thead><tr><th>Horario</th><th>Turma</th><th>Disciplina</th><th>Status</th><th></th></tr></thead><tbody>
+      <tr><td>07:30</td><td>3 Ano A</td><td>Matematica</td><td><span class="b bg2">Lancada</span></td><td><span class="ca" onclick="nav('fund-diario','Diario de Classe')">Visualizar</span></td></tr>
+      <tr><td>08:30</td><td>4 Ano A</td><td>Matematica</td><td><span class="b by">Rascunho</span></td><td><span class="ca" onclick="nav('fund-presenca','Presenca')">Continuar</span></td></tr>
+      <tr><td>10:00</td><td>3 Ano B</td><td>Matematica</td><td><span class="b bk">Pendente</span></td><td><span class="ca" onclick="nav('fund-presenca','Presenca')">Lancar</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF FUNDAMENTAL: PRESENCA
+════════════════════════════════════════ -->
+<div class="panel" id="p-fund-presenca">
+  <div class="pbar">
+    <select class="sel"><option>3 Ano A — Matematica</option><option>3 Ano B</option><option>4 Ano A</option></select>
+    <input type="date" class="inp" id="pres-date" value="2025-03-31" onchange="checkDiaLetivo(this.value,'pres-date')">
+    <select class="sel"><option>1 Aula (07:30)</option><option>2 Aula (08:30)</option></select>
+    <div class="psum" id="psum"></div>
+    <button class="btn bg" onclick="setAll(true)">Todos presentes</button>
+    <button class="btn bg" onclick="setAll(false)">Todos ausentes</button>
+  </div>
+  <div id="alist"></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+    <button class="btn bg">Salvar rascunho</button>
+    <button class="btn bgrn">Confirmar presenca</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF FUNDAMENTAL: NOTAS
+════════════════════════════════════════ -->
+<div class="panel" id="p-fund-notas">
+  <div class="pbar" style="margin-bottom:13px">
+    <select class="sel"><option>3 Ano A — Matematica</option></select>
+    <select class="sel"><option>1 Bimestre</option><option>2 Bimestre</option></select>
+    <button class="btn bp" style="margin-left:auto">+ Nova avaliacao</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tw"><table>
+      <thead><tr>
+        <th style="padding-left:16px">Aluno</th>
+        <th>Prova 1 <span style="font-weight:400;color:var(--t3)">(p.4)</span></th>
+        <th>Trab. 1 <span style="font-weight:400;color:var(--t3)">(p.2)</span></th>
+        <th>Prova 2 <span style="font-weight:400;color:var(--t3)">(p.4)</span></th>
+        <th>Media</th><th>Situacao</th>
+      </tr></thead>
+      <tbody id="notas-tb"></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF FUNDAMENTAL: DIARIO
+════════════════════════════════════════ -->
+<div class="panel" id="p-fund-diario">
+  <div class="sr c2g" style="align-items:start">
+    <div class="card">
+      <div class="ch"><div class="ct">Novo Registro de Aula</div></div>
+      <div class="fr fr2">
+        <div class="fg"><label>Turma</label><select><option>3 Ano A — Matematica</option></select></div>
+        <div class="fg"><label>Data da aula</label><input type="date" id="diario-date" value="2025-03-31" onchange="checkDiaLetivo(this.value,'diario-date')"></div>
+      </div>
+      <div class="fr fr2">
+        <div class="fg"><label>Numero de aulas</label><select><option>1 aula</option><option>2 aulas (dupla)</option></select></div>
+        <div class="fg"><label>Tipo</label><select><option>Aula regular</option><option>Reposicao</option><option>Avaliacao</option><option>Atividade extraclasse</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:11px">
+        <label>Habilidade BNCC</label>
+        <select>
+          <option value="">— Selecionar habilidade —</option>
+          <optgroup label="EF03MA — 3 Ano / Matematica">
+            <option selected>EF03MA15 — Identificar e representar fracoes como partes de um inteiro</option>
+            <option>EF03MA07 — Resolver e elaborar problemas de multiplicacao</option>
+            <option>EF03MA16 — Reconhecer e representar figuras geometricas planas</option>
+          </optgroup>
+        </select>
+        <div class="hint">Habilidades filtradas automaticamente pela serie e disciplina da turma</div>
+      </div>
+      <div class="fg" style="margin-bottom:11px"><label>Titulo / Tema da aula</label><input type="text" value="Fracoes: Conceito e Representacao"></div>
+      <div class="fg" style="margin-bottom:11px"><label>Conteudo ministrado</label><textarea rows="3">Introducao ao conceito de fracoes utilizando materiais concretos. Representacao de fracoes como partes de um inteiro.</textarea></div>
+      <div class="fg" style="margin-bottom:11px"><label>Recursos didaticos</label><select><option selected>Material concreto + quadro</option><option>Quadro e caderno</option><option>Projetor</option><option>Atividade impressa</option></select></div>
+      <div class="fg" style="margin-bottom:14px"><label>Observacoes</label><textarea rows="2">Turma participativa. Alguns alunos ainda com dificuldade na representacao grafica.</textarea></div>
+
+      <hr>
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px;margin-top:14px">Registro de Aula Nao Realizada</div>
+      <div class="alert ab"><p>Use este campo quando a aula nao ocorreu por algum motivo justificado. O registro e obrigatorio para o controle do diario.</p></div>
+      <div class="fr fr2">
+        <div class="fg"><label>Motivo</label>
+          <select>
+            <option>— Selecionar —</option>
+            <option>Reuniao pedagogica</option>
+            <option>Plantao pedagogico</option>
+            <option>Paralisacao / greve</option>
+            <option>Atividade extraclasse</option>
+            <option>Conselho de classe</option>
+            <option>Formacao continuada</option>
+            <option>Falta do professor</option>
+            <option>Outro — descrever</option>
+          </select>
+        </div>
+        <div class="fg"><label>Justificativa</label><input type="text" placeholder="Descreva brevemente..."></div>
+      </div>
+
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+        <button class="btn bg">Salvar rascunho</button>
+        <button class="btn bp">Enviar para aprovacao</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:3px">Historico — 3 Ano A</div>
+      <div style="font-size:11px;color:var(--t3);margin-bottom:12px">Gerado a partir dos campos do formulario</div>
+      <div class="de">
+        <div class="ded"><div class="dedy">28</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det">Fracoes: Conceito e Representacao</div>
+          <div class="debncc">EF03MA15 — Identificar e representar fracoes como partes de um inteiro</div>
+          <div class="detxt">Materiais concretos, adicao e subtracao com denominadores iguais.</div>
+          <div class="detags"><span class="dtag">Material concreto</span><span class="dtag">1 aula</span><span class="b bg2">Aprovado</span></div>
+        </div>
+      </div>
+      <div class="de">
+        <div class="ded"><div class="dedy">27</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det">Geometria Plana — Revisao</div>
+          <div class="debncc">EF03MA16 — Reconhecer e representar figuras geometricas planas</div>
+          <div class="detxt">Triangulos, quadrilateros e circulos. Atividade impressa.</div>
+          <div class="detags"><span class="dtag">Atividade impressa</span><span class="b bb">Enviado</span></div>
+        </div>
+      </div>
+      <div class="de" style="border-color:#fca5a5;background:#fef7f7">
+        <div class="ded"><div class="dedy">26</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det" style="color:var(--red)">Aula nao realizada</div>
+          <div class="detxt">Motivo: Reuniao pedagogica — Planejamento bimestral com coordenacao.</div>
+          <div class="detags"><span class="b br">Nao realizada</span><span class="b bg2">Aprovado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF FUNDAMENTAL: CALENDARIO
+════════════════════════════════════════ -->
+<div class="panel" id="p-fund-cal">
+  <div class="card">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calPrev()">Anterior</button>
+      <div style="font-size:15px;font-weight:700" id="cal-title">Abril 2025</div>
+      <button class="cal-nav-btn" onclick="calNext()">Proximo</button>
+    </div>
+    <div class="alert ab"><p>Este calendario e definido pela Secretaria de Educacao. Nao e possivel registrar aulas em dias marcados como feriado, recesso ou ferias. Dias de reuniao pedagogica aceitam apenas registro de aula nao realizada.</p></div>
+    <div class="cal-head" id="cal-head"></div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend">
+      <div class="cl-item"><div class="cl-dot" style="background:var(--gl);border:1px solid #86efac"></div>Dia letivo</div>
+      <div class="cl-item"><div class="cl-dot" style="background:var(--rl);border:1px solid #fca5a5"></div>Feriado</div>
+      <div class="cl-item"><div class="cl-dot" style="background:var(--yl);border:1px solid #fde68a"></div>Recesso / ferias</div>
+      <div class="cl-item"><div class="cl-dot" style="background:var(--pri-l);border:1px solid #bfdbfe"></div>Reuniao pedagogica</div>
+      <div class="cl-item"><div class="cl-dot" style="background:var(--s3)"></div>Sabado / Domingo</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF INFANTIL: VISAO GERAL
+════════════════════════════════════════ -->
+<div class="panel" id="p-inf-visao">
+  <div class="sr c4">
+    <div class="sc"><div class="sl">Turma</div><div class="sv" style="color:var(--teal)">Pre-escola B</div><div class="ss">Educacao Infantil 2025</div></div>
+    <div class="sc"><div class="sl">Criancas</div><div class="sv">18</div><div class="ss">4 a 5 anos</div></div>
+    <div class="sc"><div class="sl">Freq. media</div><div class="sv" style="color:var(--green)">91%</div><div class="ss up">Acima do minimo</div></div>
+    <div class="sc"><div class="sl">Pareceres pendentes</div><div class="sv" style="color:var(--orange)">4</div><div class="ss">1 Bimestre</div></div>
+  </div>
+  <div class="alert" style="background:var(--tl);border:1px solid #99f6e4">
+    <p><b>Educacao Infantil:</b> A avaliacao nao usa notas nem provas. O acompanhamento e feito por <b>parecer descritivo bimestral</b>, <b>nivel de escrita mensal</b> e <b>avaliacao socioemocional bimestral</b>, conforme as diretrizes da BNCC e DCNEI.</p>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Instrumentos de Acompanhamento da Turma</div></div>
+    <table><thead><tr><th>Instrumento</th><th>Periodicidade</th><th>Status — 1 Bimestre</th><th>Acao</th></tr></thead><tbody>
+      <tr><td>Presenca</td><td>Diaria</td><td><span class="b by">Hoje pendente</span></td><td><span class="ca" onclick="nav('inf-presenca','Presenca')">Lancar presenca</span></td></tr>
+      <tr><td>Nivel de Escrita</td><td>Mensal</td><td><span class="b by">Parcial — 14/18 criancas</span></td><td><span class="ca" onclick="nav('inf-escrita','Nivel de Escrita')">Preencher</span></td></tr>
+      <tr><td>Parecer Descritivo</td><td>Bimestral</td><td><span class="b br">Pendente — 0/18 criancas</span></td><td><span class="ca" onclick="nav('inf-parecer','Parecer Descritivo')">Iniciar</span></td></tr>
+      <tr><td>Avaliacao Socioemocional</td><td>Bimestral</td><td><span class="b bg2">Concluido — 18/18</span></td><td><span class="ca">Ver</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF INFANTIL: PRESENCA
+════════════════════════════════════════ -->
+<div class="panel" id="p-inf-presenca">
+  <div class="alert" style="background:var(--tl);border:1px solid #99f6e4;margin-bottom:14px">
+    <p><b>Educacao Infantil:</b> A frequencia deve ser registrada diariamente, conforme exigencia da LDBEN art. 24. A frequencia minima de 60% e obrigatoria para creche e 75% para pre-escola, conforme Resolucao CNE/CEB 5/2009.</p>
+  </div>
+  <div class="pbar">
+    <select class="sel"><option>Pre-escola B — Claudia Barros</option><option>Creche II — Claudia Barros</option></select>
+    <input type="date" class="inp" id="inf-pres-date" value="2025-03-31" onchange="checkDiaLetivo(this.value,'inf-pres-date')">
+    <div class="psum" id="inf-psum"></div>
+    <button class="btn bg" onclick="setAllInf(true)">Todos presentes</button>
+    <button class="btn bg" onclick="setAllInf(false)">Todos ausentes</button>
+  </div>
+  <div id="inf-alist"></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+    <button class="btn bg">Salvar rascunho</button>
+    <button class="btn bgrn">Confirmar presenca</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF INFANTIL: DIARIO
+════════════════════════════════════════ -->
+<div class="panel" id="p-inf-diario">
+  <div class="sr c2g" style="align-items:start">
+    <div class="card">
+      <div class="ch"><div class="ct">Registro de Atividade da Turma</div><div class="cs">Educacao Infantil — Pre-escola B</div></div>
+      <div class="fr fr2">
+        <div class="fg"><label>Data</label><input type="date" value="2025-03-31"></div>
+        <div class="fg"><label>Tipo de atividade</label><select><option>Atividade pedagogica</option><option>Brincadeira orientada</option><option>Exploracao livre</option><option>Roda de conversa</option><option>Contacao de historia</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:11px">
+        <label>Campo de Experiencia (BNCC)</label>
+        <select>
+          <option>O eu, o outro e nos — Identidade, autonomia, relacoes</option>
+          <option>Corpo, gestos e movimentos — Exploracao, expressao corporal</option>
+          <option>Tracos, sons, cores e formas — Arte, musica, criatividade</option>
+          <option selected>Escuta, fala, pensamento e imaginacao — Linguagem, leitura</option>
+          <option>Espacos, tempos, quantidades — Matematica, ciencias, natureza</option>
+          <option>Eu e a natureza — Meio ambiente, sustentabilidade</option>
+        </select>
+        <div class="hint">6 campos de experiencia da BNCC para a Educacao Infantil</div>
+      </div>
+      <div class="fg" style="margin-bottom:11px"><label>Objetivos de aprendizagem</label><textarea rows="2" placeholder="O que a crianca deve desenvolver com esta atividade...">Ampliar o repertorio vocabular e a capacidade de expressao oral. Estimular o gosto pela leitura.</textarea></div>
+      <div class="fg" style="margin-bottom:11px"><label>Descricao da atividade</label><textarea rows="3">Roda de conversa sobre o livro A Menina do Narizinho Arrebitado. Exploracao do vocabulario e das ilustracoes. Producao de desenhos representando a historia.</textarea></div>
+      <div class="fg" style="margin-bottom:11px"><label>Recursos utilizados</label><select><option selected>Livro + desenho</option><option>Jogos e brinquedos</option><option>Material de arte</option><option>Musica</option><option>Exploracao do espaco externo</option></select></div>
+      <div class="fg" style="margin-bottom:11px"><label>Observacoes sobre a turma</label><textarea rows="2">Criancas muito engajadas. Lucia e Pedro mostraram dificuldade em se manter atentos durante a roda.</textarea></div>
+
+      <hr>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px">Aula Nao Realizada</div>
+      <div class="fr fr2">
+        <div class="fg"><label>Motivo</label><select><option>— Selecionar —</option><option>Reuniao pedagogica</option><option>Paralisacao</option><option>Atividade escolar</option><option>Outro</option></select></div>
+        <div class="fg"><label>Justificativa</label><input type="text" placeholder="Descrever..."></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn bg">Rascunho</button>
+        <button class="btn bp">Enviar</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px">Historico de Atividades</div>
+      <div class="de">
+        <div class="ded"><div class="dedy">28</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det">Contacao de Historia — Chapeuzinho Vermelho</div>
+          <div class="debncc">Campo: Escuta, fala, pensamento e imaginacao</div>
+          <div class="detxt">Contacao com fantoches. Exploracao de personagens e sequencia narrativa.</div>
+          <div class="detags"><span class="dtag">Fantoches</span><span class="dtag">Brincadeira orientada</span><span class="b bg2">Aprovado</span></div>
+        </div>
+      </div>
+      <div class="de">
+        <div class="ded"><div class="dedy">27</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det">Exploracao de Formas Geometricas</div>
+          <div class="debncc">Campo: Espacos, tempos, quantidades, relacoes</div>
+          <div class="detxt">Classificacao de blocos logicos por cor, tamanho e forma. Construcoes livres.</div>
+          <div class="detags"><span class="dtag">Blocos logicos</span><span class="b bg2">Aprovado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF INFANTIL: NIVEL DE ESCRITA
+════════════════════════════════════════ -->
+<div class="panel" id="p-inf-escrita">
+  <div class="card" style="margin-bottom:14px">
+    <div class="ch"><div><div class="ct">Nivel de Escrita Mensal</div><div class="cs">Pre-escola B — Marco 2025 — Classificacao por hipotese de escrita (Ferreiro e Teberosky)</div></div></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+      <select class="sel"><option>Pre-escola B</option></select>
+      <select class="sel"><option>Marco 2025</option><option>Fevereiro 2025</option></select>
+      <div style="font-size:12px;color:var(--t2);margin-left:auto;align-self:center">Pre-silabico: 3 &nbsp;|&nbsp; Silabico s/VS: 5 &nbsp;|&nbsp; Silabico c/VS: 4 &nbsp;|&nbsp; Silabico-alfabetico: 2 &nbsp;|&nbsp; Alfabetico: 4</div>
+    </div>
+    <div id="escrita-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF INFANTIL: PARECER DESCRITIVO
+════════════════════════════════════════ -->
+<div class="panel" id="p-inf-parecer">
+  <div class="card">
+    <div class="ch"><div><div class="ct">Parecer Descritivo Individual — 1 Bimestre</div><div class="cs">Pre-escola B — Avaliacao qualitativa por crianca, vinculada aos Campos de Experiencia</div></div></div>
+    <div id="parecer-list"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF EJA: VISAO GERAL
+════════════════════════════════════════ -->
+<div class="panel" id="p-eja-visao">
+  <div class="alert" style="background:#f5f3ff;border:1px solid #c4b5fd">
+    <p><b>EJA — Educacao de Jovens e Adultos:</b> Organizado por semestres. Avaliacao continua e processual com provas, participacao e portfolio. Frequencia minima de 75%. O diario deve registrar contextualizacao com a realidade do educando adulto e trabalhador.</p>
+  </div>
+  <div class="sr c4">
+    <div class="sc"><div class="sl">Turma</div><div class="sv" style="color:var(--purple)">EJA I</div><div class="ss">Fase I — Noturno</div></div>
+    <div class="sc"><div class="sl">Alunos</div><div class="sv">24</div><div class="ss">Faixa: 18-52 anos</div></div>
+    <div class="sc"><div class="sl">Freq. media</div><div class="sv" style="color:var(--yellow)">71%</div><div class="ss dn">Atencao: risco evasao</div></div>
+    <div class="sc"><div class="sl">Periodo</div><div class="sv" style="color:var(--purple)">1 Sem</div><div class="ss">2025 — Em andamento</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div><div class="ct">Acoes Pendentes — Hoje 31/03/2025</div></div></div>
+    <table><thead><tr><th>Acao</th><th>Turma</th><th>Status</th><th></th></tr></thead><tbody>
+      <tr><td>Presenca</td><td>EJA I — Lingua Portuguesa</td><td><span class="b br">Pendente</span></td><td><span class="ca" onclick="nav('eja-presenca','Presenca — EJA')">Lancar</span></td></tr>
+      <tr><td>Diario de Classe</td><td>EJA I — Lingua Portuguesa</td><td><span class="b by">Rascunho</span></td><td><span class="ca" onclick="nav('eja-diario','Diario de Classe — EJA')">Continuar</span></td></tr>
+    </tbody></table>
+  </div>
+    <div class="sr" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
+      <div style="padding:12px;background:var(--s2);border-radius:9px;text-align:center">
+        <div style="font-size:11px;color:var(--t2);font-weight:600;margin-bottom:6px">FAIXA ETARIA</div>
+        <div class="bc" style="height:70px">
+          <div class="bcc"><div class="bcv">8</div><div class="bcb" style="height:55px;background:var(--purple)"></div><div class="bcl">18-25</div></div>
+          <div class="bcc"><div class="bcv">10</div><div class="bcb" style="height:65px;background:var(--purple)"></div><div class="bcl">26-40</div></div>
+          <div class="bcc"><div class="bcv">6</div><div class="bcb" style="height:40px;background:var(--purple);opacity:.6"></div><div class="bcl">41+</div></div>
+        </div>
+      </div>
+      <div style="padding:12px;background:var(--s2);border-radius:9px;text-align:center">
+        <div style="font-size:11px;color:var(--t2);font-weight:600;margin-bottom:6px">DEFASAGEM IDADE-SERIE</div>
+        <div style="font-size:32px;font-weight:800;color:var(--orange);font-family:'DM Mono',monospace;margin-top:8px">83%</div>
+        <div style="font-size:11px;color:var(--t3)">20 de 24 alunos</div>
+      </div>
+      <div style="padding:12px;background:var(--s2);border-radius:9px;text-align:center">
+        <div style="font-size:11px;color:var(--t2);font-weight:600;margin-bottom:6px">TURNO DE TRABALHO</div>
+        <div style="font-size:32px;font-weight:800;color:var(--teal);font-family:'DM Mono',monospace;margin-top:8px">67%</div>
+        <div style="font-size:11px;color:var(--t3)">Trabalham durante o dia</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF EJA: PRESENCA
+════════════════════════════════════════ -->
+<div class="panel" id="p-eja-presenca">
+  <div class="alert" style="background:var(--pl);border:1px solid #c4b5fd;margin-bottom:14px">
+    <p><b>EJA:</b> Frequencia minima de 75% obrigatoria (LDBEN art. 24). Para alunos trabalhadores, justificativas de falta por motivo de trabalho devem ser documentadas. O registro de presenca e feito por encontro — no EJA noturno cada encontro equivale a 2 aulas do diurno.</p>
+  </div>
+  <div class="pbar">
+    <select class="sel"><option>EJA I — Lingua Portuguesa — Noturno</option><option>EJA II — Matematica — Noturno</option></select>
+    <input type="date" class="inp" id="eja-pres-date" value="2025-03-31" onchange="checkDiaLetivo(this.value,'eja-pres-date')">
+    <select class="sel"><option>Encontro (2 aulas — 19:00)</option><option>Aula avulsa (1 aula)</option></select>
+    <div class="psum" id="eja-psum"></div>
+    <button class="btn bg" onclick="setAllEja(true)">Todos presentes</button>
+    <button class="btn bg" onclick="setAllEja(false)">Todos ausentes</button>
+  </div>
+  <div id="eja-alist"></div>
+  <div style="margin-top:14px;padding:12px 14px;background:var(--s2);border-radius:9px;border:1px solid var(--border)">
+    <div style="font-size:12px;font-weight:700;color:var(--t2);margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px">Situacao de frequencia da turma — 1 Semestre 2025</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+      <div style="text-align:center"><div style="font-size:22px;font-weight:800;font-family:'DM Mono',monospace;color:var(--green)">71%</div><div style="font-size:11px;color:var(--t2)">Frequencia media</div></div>
+      <div style="text-align:center"><div style="font-size:22px;font-weight:800;font-family:'DM Mono',monospace;color:var(--red)">3</div><div style="font-size:11px;color:var(--t2)">Alunos em risco (&lt;75%)</div></div>
+      <div style="text-align:center"><div style="font-size:22px;font-weight:800;font-family:'DM Mono',monospace;color:var(--yellow)">2</div><div style="font-size:11px;color:var(--t2)">Evasao no semestre</div></div>
+      <div style="text-align:center"><div style="font-size:22px;font-weight:800;font-family:'DM Mono',monospace">24</div><div style="font-size:11px;color:var(--t2)">Alunos matriculados</div></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+    <button class="btn bg">Salvar rascunho</button>
+    <button class="btn bgrn">Confirmar presenca</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     PROF EJA: DIARIO
+════════════════════════════════════════ -->
+<div class="panel" id="p-eja-diario">
+  <div class="sr c2g" style="align-items:start">
+    <div class="card">
+      <div class="ch"><div class="ct">Registro de Aula — EJA</div><div class="cs">Educacao de Jovens e Adultos</div></div>
+      <div class="fr fr2">
+        <div class="fg"><label>Turma</label><select><option>EJA I — Lingua Portuguesa</option></select></div>
+        <div class="fg"><label>Data</label><input type="date" value="2025-03-31"></div>
+      </div>
+      <div class="fr fr2">
+        <div class="fg"><label>Componente curricular</label><select><option>Lingua Portuguesa</option><option>Matematica</option><option>Ciencias</option><option>Historia e Geografia</option></select></div>
+        <div class="fg"><label>Eixo tematico (EJA)</label><select><option>Mundo do Trabalho</option><option>Cidadania e Direitos</option><option>Tecnologia e Comunicacao</option><option>Saude e Qualidade de Vida</option><option>Cultura e Identidade</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:11px">
+        <label>Habilidade BNCC / Matriz EJA</label>
+        <select><option selected>EF15LP01 — Identificar a funcao social de textos do cotidiano</option><option>EF15LP02 — Estabelecer expectativas em relacao ao texto</option></select>
+      </div>
+      <div class="fg" style="margin-bottom:11px"><label>Tema gerador / Contextualizacao</label><textarea rows="2" placeholder="Como este conteudo se relaciona com a realidade dos educandos?">Leitura e interpretacao de contracheque e carteira de trabalho — documentos do cotidiano do trabalhador.</textarea></div>
+      <div class="fg" style="margin-bottom:11px"><label>Conteudo ministrado</label><textarea rows="3">Generos textuais documentais: contracheque, carteira profissional, extrato bancario. Identificacao de informacoes, leitura de abreviaturas e calculo de descontos.</textarea></div>
+      <div class="fr fr2">
+        <div class="fg"><label>Metodologia</label><select><option selected>Aula dialogada com textos reais</option><option>Resolucao de problemas</option><option>Trabalho em grupo</option><option>Aula expositiva</option></select></div>
+        <div class="fg"><label>Avaliacao utilizada</label><select><option selected>Participacao e oralidade</option><option>Atividade escrita</option><option>Portfolio</option><option>Prova</option></select></div>
+      </div>
+      <div class="fg" style="margin-bottom:14px"><label>Observacoes</label><textarea rows="2">3 alunos ausentes — informaram compromisso de trabalho. Material enviado por WhatsApp.</textarea></div>
+
+      <hr>
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;margin-top:14px">Aula Nao Realizada</div>
+      <div class="fr fr2">
+        <div class="fg"><label>Motivo</label><select><option>— Selecionar —</option><option>Reuniao pedagogica</option><option>Feriado nao previsto</option><option>Paralisacao</option><option>Outro</option></select></div>
+        <div class="fg"><label>Justificativa</label><input type="text" placeholder="Descrever..."></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <button class="btn bg">Rascunho</button>
+        <button class="btn bp">Enviar para aprovacao</button>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px">Historico — EJA I</div>
+      <div class="de">
+        <div class="ded"><div class="dedy">28</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det">Leitura de Documentos do Cotidiano</div>
+          <div class="debncc">EF15LP01 — Mundo do Trabalho — Cidadania e Direitos</div>
+          <div class="detxt">Contracheque, CTPS e extrato bancario. Calculo de descontos e leitura de abreviaturas.</div>
+          <div class="detags"><span class="dtag">Textos reais</span><span class="dtag">Participacao</span><span class="b bv">Enviado</span></div>
+        </div>
+      </div>
+      <div class="de">
+        <div class="ded"><div class="dedy">24</div><div class="dedm">Mar</div></div>
+        <div class="desep"></div>
+        <div class="deb">
+          <div class="det">Matematica Financeira Basica</div>
+          <div class="debncc">EF05MA10 — Mundo do Trabalho — Tecnologia</div>
+          <div class="detxt">Juros simples e porcentagem aplicados a situacoes de compra parcelada e desconto.</div>
+          <div class="detags"><span class="dtag">Resolucao de problemas</span><span class="b bg2">Aprovado</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN: DASHBOARD
+════════════════════════════════════════ -->
+<div class="panel" id="p-admin-visao">
+  <div class="sr c4">
+    <div class="sc"><div class="sl">Escolas</div><div class="sv" style="color:var(--green)">12</div><div class="ss">Rede municipal</div></div>
+    <div class="sc"><div class="sl">Turmas ativas</div><div class="sv">148</div><div class="ss up">+8 novas</div></div>
+    <div class="sc"><div class="sl">Professores</div><div class="sv">203</div><div class="ss">Ativos</div></div>
+    <div class="sc"><div class="sl">Alunos</div><div class="sv">4.821</div><div class="ss up">+124</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div><div class="ct">Escolas da Rede</div><div class="cs">Freq. media = total presencas / total aulas lancadas no ano letivo, por escola</div></div><span class="ca">Ver todas</span></div>
+    <table><thead><tr><th>Escola</th><th>Modalidades</th><th>Turmas</th><th>Alunos</th><th>Prof.</th><th>Freq. media</th></tr></thead><tbody>
+      <tr><td>E.M. Castro Alves</td><td><span class="b bt" style="font-size:10px">Fund.</span> <span class="b bo" style="font-size:10px">Infantil</span></td><td>18</td><td>612</td><td>24</td><td><span class="b bg2">86%</span></td></tr>
+      <tr><td>E.M. Rui Barbosa</td><td><span class="b bt" style="font-size:10px">Fund.</span> <span class="b bv" style="font-size:10px">EJA</span></td><td>14</td><td>448</td><td>18</td><td><span class="b bg2">82%</span></td></tr>
+      <tr><td>E.M. Santos Dumont</td><td><span class="b bt" style="font-size:10px">Fund.</span> <span class="b bpk" style="font-size:10px">Integral</span></td><td>12</td><td>390</td><td>16</td><td><span class="b by">75%</span></td></tr>
+      <tr><td>E.M. Tiradentes</td><td><span class="b bt" style="font-size:10px">Fund.</span> <span class="b bo" style="font-size:10px">Infantil</span></td><td>10</td><td>320</td><td>14</td><td><span class="b bg2">88%</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN: CALENDARIO LETIVO
+════════════════════════════════════════ -->
+<div class="panel" id="p-admin-cal">
+  <div class="sr c2g" style="align-items:start">
+    <div class="card">
+      <div class="ch"><div><div class="ct">Gerenciar Calendario Letivo 2025</div><div class="cs">Definido pela Secretaria de Educacao. Afeta todas as escolas da rede.</div></div></div>
+      <div class="fr fr2">
+        <div class="fg"><label>Data</label><input type="date" value="2025-04-21"></div>
+        <div class="fg"><label>Tipo do dia</label>
+          <select>
+            <option>Dia letivo</option>
+            <option selected>Feriado nacional</option>
+            <option>Feriado municipal</option>
+            <option>Recesso escolar</option>
+            <option>Ferias (professores e alunos)</option>
+            <option>Reuniao pedagogica</option>
+            <option>Conselho de classe</option>
+            <option>Formacao continuada</option>
+            <option>Evento escolar</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:11px"><label>Descricao</label><input type="text" value="Tiradentes — Feriado Nacional"></div>
+      <div class="fg" style="margin-bottom:14px"><label>Aplica a</label><select><option>Toda a rede municipal</option><option>Apenas zona urbana</option><option>Apenas zona rural</option></select></div>
+      <button class="btn bp" style="width:100%">Salvar no calendario</button>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ct">Eventos cadastrados — Abril 2025</div></div><span class="ca">Exportar</span></div>
+      <table><thead><tr><th>Data</th><th>Tipo</th><th>Descricao</th><th></th></tr></thead><tbody>
+        <tr><td>21/04</td><td><span class="b br">Feriado</span></td><td>Tiradentes</td><td><span class="ca">Remover</span></td></tr>
+        <tr><td>25/04</td><td><span class="b bb">Reuniao ped.</span></td><td>Planejamento bimestral</td><td><span class="ca">Remover</span></td></tr>
+        <tr><td>30/04</td><td><span class="b bg2">Evento</span></td><td>Feira cultural</td><td><span class="ca">Remover</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN: ESCOLAS
+════════════════════════════════════════ -->
+<div class="panel" id="p-admin-escolas">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap">
+    <input class="inp" placeholder="Buscar escola..." style="width:240px">
+    <select class="sel"><option>Todas as modalidades</option><option>Fundamental</option><option>Infantil</option><option>EJA</option><option>Integral</option></select>
+    <button class="btn bp" style="margin-left:auto" onclick="openModal('modal-escola')">+ Cadastrar escola</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table id="tbl-escolas">
+      <thead><tr>
+        <th style="padding-left:16px">Escola</th>
+        <th>Inep / Cod.</th>
+        <th>Modalidades</th>
+        <th>Turno(s)</th>
+        <th>Diretor</th>
+        <th>Alunos</th>
+        <th>Status</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="escolas-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN: USUARIOS
+════════════════════════════════════════ -->
+<div class="panel" id="p-admin-usuarios">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap">
+    <input class="inp" placeholder="Buscar por nome ou e-mail..." style="width:260px">
+    <select class="sel" id="filtro-role"><option value="">Todos os perfis</option><option>PROF_FUNDAMENTAL</option><option>PROF_INFANTIL</option><option>PROF_EJA</option><option>ADMINISTRADOR</option><option>DIRETOR</option><option>COORDENADOR</option><option>RESPONSAVEL</option></select>
+    <select class="sel" id="filtro-escola"><option value="">Todas as escolas</option></select>
+    <button class="btn bp" style="margin-left:auto" onclick="openModal('modal-usuario')">+ Novo usuario</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr>
+        <th style="padding-left:16px">Nome</th>
+        <th>E-mail</th>
+        <th>Perfil</th>
+        <th>Escola vinculada</th>
+        <th>Ultimo acesso</th>
+        <th>Status</th>
+        <th></th>
+      </tr></thead>
+      <tbody id="usuarios-tbody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     ADMIN: VINCULOS E ACESSOS
+════════════════════════════════════════ -->
+<div class="panel" id="p-admin-vinculos">
+  <div class="alert" style="background:var(--pri-l);border:1px solid #bfdbfe;margin-bottom:14px">
+    <p><b>Vinculos e Acessos</b> define qual professor leciona em qual turma e disciplina, em qual escola, em qual ano letivo. Sem vinculo ativo o professor nao visualiza a turma na caderneta.</p>
+  </div>
+
+  <div class="sr c2g" style="align-items:start">
+    <!-- FORM NOVO VINCULO -->
+    <div class="card">
+      <div class="ch"><div class="ct">Criar novo vinculo</div><div class="cs">Professor → Escola → Turma → Disciplina</div></div>
+
+      <div class="fg" style="margin-bottom:11px">
+        <label>Usuario</label>
+        <select id="vinc-usuario">
+          <option value="">— Selecionar usuario —</option>
+          <option value="1">Maria Silva Santos — Prof. Fundamental</option>
+          <option value="2">Claudia Barros — Prof. Infantil</option>
+          <option value="3">Paulo Gomes — Prof. EJA</option>
+          <option value="4">Fernanda Rocha — Prof. Fundamental</option>
+          <option value="5">Roberto Dias — Prof. Fundamental</option>
+        </select>
+      </div>
+
+      <div class="fg" style="margin-bottom:11px">
+        <label>Escola</label>
+        <select id="vinc-escola" onchange="atualizarTurmas()">
+          <option value="">— Selecionar escola —</option>
+          <option value="1">E.M. Castro Alves</option>
+          <option value="2">E.M. Rui Barbosa</option>
+          <option value="3">E.M. Santos Dumont</option>
+        </select>
+      </div>
+
+      <div class="fg" style="margin-bottom:11px">
+        <label>Turma</label>
+        <select id="vinc-turma" onchange="atualizarDisciplinas()">
+          <option value="">— Selecione a escola primeiro —</option>
+        </select>
+      </div>
+
+      <div class="fg" style="margin-bottom:11px">
+        <label>Disciplina / Componente</label>
+        <select id="vinc-disciplina">
+          <option value="">— Selecione a turma primeiro —</option>
+        </select>
+      </div>
+
+      <div class="fr fr2" style="margin-bottom:11px">
+        <div class="fg">
+          <label>Ano letivo</label>
+          <select><option selected>2025</option><option>2024</option></select>
+        </div>
+        <div class="fg">
+          <label>Tipo de vinculo</label>
+          <select>
+            <option>Professor titular</option>
+            <option>Professor substituto</option>
+            <option>Professor auxiliar</option>
+            <option>Professor de apoio (NEE)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fr fr2" style="margin-bottom:14px">
+        <div class="fg">
+          <label>Data de inicio</label>
+          <input type="date" value="2025-02-03">
+        </div>
+        <div class="fg">
+          <label>Data de termino</label>
+          <input type="date" placeholder="Em branco = ano letivo completo">
+        </div>
+      </div>
+
+      <button class="btn bp" style="width:100%" onclick="criarVinculo()">Criar vinculo</button>
+    </div>
+
+    <!-- LISTA DE VINCULOS ATIVOS -->
+    <div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="font-size:13px;font-weight:700">Vinculos ativos — 2025</div>
+        <select class="sel" style="font-size:12px" onchange="filtrarVinculos(this.value)">
+          <option value="">Todas as escolas</option>
+          <option value="E.M. Castro Alves">E.M. Castro Alves</option>
+          <option value="E.M. Rui Barbosa">E.M. Rui Barbosa</option>
+          <option value="E.M. Santos Dumont">E.M. Santos Dumont</option>
+        </select>
+      </div>
+      <div id="vinculos-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODAL: ESCOLA ═══════════════════ -->
+<div class="modal-bg" id="modal-escola">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="escola-modal-title">Cadastrar Escola</div>
+      <button class="modal-close" onclick="closeModal('modal-escola')">x</button>
+    </div>
+
+    <div class="sec-title">Identificacao</div>
+    <div class="fr fr3">
+      <div class="fg"><label>Nome da escola</label><input type="text" id="esc-nome" placeholder="E.M. Nome da Escola"></div>
+      <div class="fg"><label>Codigo INEP</label><input type="text" id="esc-inep" placeholder="26XXXXXXX"></div>
+      <div class="fg"><label>Tipo</label><select id="esc-tipo"><option>Municipal</option><option>Estadual</option><option>Federal</option></select></div>
+    </div>
+    <div class="fr fr2">
+      <div class="fg"><label>CNPJ</label><input type="text" id="esc-cnpj" placeholder="00.000.000/0001-00"></div>
+      <div class="fg"><label>Telefone</label><input type="text" id="esc-tel" placeholder="(00) 0000-0000"></div>
+    </div>
+    <div class="fg" style="margin-bottom:11px"><label>E-mail institucional</label><input type="email" id="esc-email" placeholder="escola@municipio.edu.br"></div>
+
+    <div class="sec-title">Endereco</div>
+    <div class="fr fr3">
+      <div class="fg"><label>CEP</label><input type="text" id="esc-cep" placeholder="00000-000"></div>
+      <div class="fg" style="grid-column:span 2"><label>Logradouro</label><input type="text" id="esc-end" placeholder="Rua, Avenida..."></div>
+    </div>
+    <div class="fr fr3">
+      <div class="fg"><label>Numero</label><input type="text" id="esc-num"></div>
+      <div class="fg"><label>Bairro</label><input type="text" id="esc-bairro"></div>
+      <div class="fg"><label>Zona</label><select id="esc-zona"><option>Urbana</option><option>Rural</option></select></div>
+    </div>
+
+    <div class="sec-title">Modalidades e Turnos Oferecidos</div>
+    <div class="fr fr2" style="margin-bottom:8px">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Modalidades</div>
+        <div class="checkbox-row"><input type="checkbox" id="mod-fund" checked><label for="mod-fund">Ensino Fundamental I (1 ao 5 ano)</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="mod-fund2"><label for="mod-fund2">Ensino Fundamental II (6 ao 9 ano)</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="mod-inf"><label for="mod-inf">Educacao Infantil (Creche e Pre-escola)</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="mod-eja"><label for="mod-eja">EJA (Educacao de Jovens e Adultos)</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="mod-int"><label for="mod-int">Escola de Tempo Integral</label></div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">Turnos</div>
+        <div class="checkbox-row"><input type="checkbox" id="tur-m" checked><label for="tur-m">Manha</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="tur-t" checked><label for="tur-t">Tarde</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="tur-n"><label for="tur-n">Noite (EJA)</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="tur-i"><label for="tur-i">Integral</label></div>
+      </div>
+    </div>
+
+    <div class="sec-title">Gestao</div>
+    <div class="fr fr2">
+      <div class="fg">
+        <label>Diretor responsavel</label>
+        <select id="esc-diretor">
+          <option>— Selecionar usuario com perfil DIRETOR —</option>
+          <option>Joao Pedro Lopes</option>
+          <option>Sandra Melo Costa</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Coordenador pedagogico</label>
+        <select id="esc-coord">
+          <option>— Selecionar —</option>
+          <option>Carla Mendonca</option>
+          <option>Andre Figueiredo</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg" style="margin-bottom:16px">
+      <label>Capacidade maxima de alunos</label>
+      <input type="number" id="esc-cap" value="600" min="1">
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px">
+      <button class="btn bg" onclick="closeModal('modal-escola')">Cancelar</button>
+      <button class="btn bp" onclick="salvarEscola()">Salvar escola</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODAL: USUARIO ══════════════════ -->
+<div class="modal-bg" id="modal-usuario">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="usuario-modal-title">Novo Usuario do Sistema</div>
+      <button class="modal-close" onclick="closeModal('modal-usuario')">x</button>
+    </div>
+
+    <div class="sec-title">Dados Pessoais</div>
+    <div class="fr fr3">
+      <div class="fg" style="grid-column:span 2"><label>Nome completo</label><input type="text" id="usr-nome" placeholder="Nome completo"></div>
+      <div class="fg"><label>CPF</label><input type="text" id="usr-cpf" placeholder="000.000.000-00"></div>
+    </div>
+    <div class="fr fr2">
+      <div class="fg"><label>Data de nascimento</label><input type="date" id="usr-nasc"></div>
+      <div class="fg"><label>Telefone</label><input type="text" id="usr-tel" placeholder="(00) 00000-0000"></div>
+    </div>
+
+    <div class="sec-title">Acesso ao Sistema</div>
+    <div class="fr fr2">
+      <div class="fg">
+        <label>E-mail institucional</label>
+        <input type="email" id="usr-email" placeholder="nome@educavix.edu.br">
+        <div class="hint">Sera o login do usuario no sistema</div>
+      </div>
+      <div class="fg">
+        <label>Perfil de acesso (Role)</label>
+        <select id="usr-role" onchange="atualizarCamposRole()">
+          <option value="">— Selecionar —</option>
+          <option value="PROF_FUNDAMENTAL">Professor — Fundamental</option>
+          <option value="PROF_INFANTIL">Professor — Infantil</option>
+          <option value="PROF_EJA">Professor — EJA</option>
+          <option value="ADMINISTRADOR">Administrador da Rede</option>
+          <option value="DIRETOR">Diretor de Escola</option>
+          <option value="COORDENADOR">Coordenador Pedagogico</option>
+          <option value="RESPONSAVEL">Responsavel de Aluno</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Campos condicionais por role -->
+    <div id="campos-professor" style="display:none">
+      <div class="sec-title">Dados Profissionais — Professor</div>
+      <div class="fr fr3">
+        <div class="fg">
+          <label>Matricula funcional</label>
+          <input type="text" id="usr-matricula" placeholder="Matricula SEMED">
+        </div>
+        <div class="fg">
+          <label>Formacao academica</label>
+          <select id="usr-formacao">
+            <option>Licenciatura plena</option>
+            <option>Pedagogia</option>
+            <option>Pos-graduacao (Especializacao)</option>
+            <option>Mestrado</option>
+            <option>Doutorado</option>
+            <option>Normal Superior</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Area de formacao</label>
+          <input type="text" id="usr-area" placeholder="Ex: Matematica, Letras">
+        </div>
+      </div>
+      <div class="fr fr3">
+        <div class="fg">
+          <label>Tipo de contrato</label>
+          <select id="usr-contrato">
+            <option>Efetivo (concursado)</option>
+            <option>Contratado temporario</option>
+            <option>Cedido</option>
+            <option>Substituto</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Carga horaria semanal</label>
+          <select id="usr-carga">
+            <option>20h semanais</option>
+            <option>25h semanais</option>
+            <option>30h semanais</option>
+            <option>40h semanais</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Data de admissao</label>
+          <input type="date" id="usr-admissao">
+        </div>
+      </div>
+      <div class="fg" style="margin-bottom:11px">
+        <label>Disciplinas que pode lecionar</label>
+        <input type="text" id="usr-disciplinas" placeholder="Ex: Matematica, Ciencias">
+        <div class="hint">Separadas por virgula. Usadas para sugestao no vinculo.</div>
+      </div>
+    </div>
+
+    <div id="campos-gestor" style="display:none">
+      <div class="sec-title">Dados Profissionais — Gestor</div>
+      <div class="fr fr2">
+        <div class="fg">
+          <label>Matricula funcional</label>
+          <input type="text" id="usr-mat-gestor" placeholder="Matricula SEMED">
+        </div>
+        <div class="fg">
+          <label>Escola de atuacao</label>
+          <select id="usr-escola-gestor">
+            <option>— Selecionar escola —</option>
+            <option>E.M. Castro Alves</option>
+            <option>E.M. Rui Barbosa</option>
+            <option>E.M. Santos Dumont</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="campos-responsavel" style="display:none">
+      <div class="sec-title">Dados do Responsavel</div>
+      <div class="fr fr2">
+        <div class="fg">
+          <label>Aluno(s) vinculado(s)</label>
+          <select id="usr-aluno-vinc">
+            <option>Ana Clara Ferreira — 3 Ano A</option>
+            <option>Beatriz Santos Lima — Pre-escola B</option>
+            <option>Carlos Eduardo Neto — EJA I</option>
+          </select>
+          <div class="hint">Responsavel tera acesso apenas aos dados deste aluno</div>
+        </div>
+        <div class="fg">
+          <label>Parentesco</label>
+          <select id="usr-parentesco">
+            <option>Mae</option><option>Pai</option><option>Avo/Avo</option>
+            <option>Tio/Tia</option><option>Responsavel legal</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-title">Senha de Acesso</div>
+    <div class="fr fr2">
+      <div class="fg">
+        <label>Senha inicial</label>
+        <select id="usr-senha-tipo" onchange="toggleSenha()">
+          <option value="auto">Gerar automaticamente (enviar por e-mail)</option>
+          <option value="manual">Definir manualmente</option>
+        </select>
+      </div>
+      <div class="fg" id="campo-senha" style="display:none">
+        <label>Senha</label>
+        <input type="password" id="usr-senha" placeholder="Minimo 8 caracteres">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
+      <button class="btn bg" onclick="closeModal('modal-usuario')">Cancelar</button>
+      <button class="btn bp" onclick="salvarUsuario()">Criar usuario</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODAL: CONFIRMACAO ══════════════ -->
+<div class="modal-bg" id="modal-ok">
+  <div class="modal" style="width:400px;text-align:center">
+    <div style="font-size:40px;margin-bottom:12px" id="ok-ico">OK</div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px" id="ok-title">Salvo!</div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:20px" id="ok-msg"></div>
+    <button class="btn bp" style="width:100%" onclick="closeModal('modal-ok')">Fechar</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DIRETOR: DASHBOARD
+════════════════════════════════════════ -->
+<div class="panel" id="p-dir-visao">
+  <div class="sr c4">
+    <div class="sc"><div class="sl">Turmas</div><div class="sv" style="color:var(--yellow)">18</div><div class="ss">E.M. Castro Alves</div></div>
+    <div class="sc"><div class="sl">Professores</div><div class="sv">24</div><div class="ss">Ativos</div></div>
+    <div class="sc"><div class="sl">Alunos</div><div class="sv">612</div><div class="ss up">+12</div></div>
+    <div class="sc"><div class="sl">Diarios pendentes</div><div class="sv" style="color:var(--orange)">7</div><div class="ss dn">Aprovacao</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Fluxo de Aprovacao de Diarios</div></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px">
+      <div class="fstep"><div class="fsn">1</div><div><div class="fst">Professor registra</div><div class="fsd">Preenche o formulario e salva como Rascunho. Visivel apenas para ele.</div></div></div>
+      <div class="fstep"><div class="fsn">2</div><div><div class="fst">Envia para aprovacao</div><div class="fsd">Status muda para Enviado. Aparece na fila do coordenador.</div></div></div>
+      <div class="fstep"><div class="fsn">3</div><div><div class="fst">Coordenador revisa</div><div class="fsd">Verifica adequacao ao curriculo e ao planejamento anual.</div></div></div>
+      <div class="fstep"><div class="fsn">4</div><div><div class="fst">Aprovado ou Devolvido</div><div class="fsd"><b style="color:var(--green)">Aprovado</b>: fechado e contabilizado. <b style="color:var(--red)">Devolvido</b>: professor recebe notificacao com motivo.</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">Diarios aguardando aprovacao</div><span class="ca">Ver todos</span></div>
+    <table><thead><tr><th>Professor</th><th>Turma</th><th>Modalidade</th><th>BNCC / Campo</th><th>Data</th><th>Acao</th></tr></thead><tbody>
+      <tr><td>Maria Silva Santos</td><td>3 Ano A — Mat.</td><td><span class="b bt">Fund.</span></td><td><span style="font-size:11px;color:var(--pri)">EF03MA15</span></td><td>31/03</td><td><span class="ca">Revisar</span></td></tr>
+      <tr><td>Claudia Barros</td><td>Pre-escola B</td><td><span class="b bo">Infantil</span></td><td><span style="font-size:11px;color:var(--teal)">Escuta e fala</span></td><td>31/03</td><td><span class="ca">Revisar</span></td></tr>
+      <tr><td>Paulo Gomes</td><td>EJA I — Port.</td><td><span class="b bv">EJA</span></td><td><span style="font-size:11px;color:var(--purple)">EF15LP01</span></td><td>28/03</td><td><span class="ca">Revisar</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DIRETOR: CADASTRO DE ALUNOS
+════════════════════════════════════════ -->
+<div class="panel" id="p-dir-alunos">
+  <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center;flex-wrap:wrap">
+    <input class="inp" placeholder="Buscar por nome ou matricula..." style="width:260px">
+    <select class="sel"><option>Todas as turmas</option><option>3 Ano A</option><option>Pre-escola B</option><option>EJA I</option></select>
+    <select class="sel"><option>Todas as modalidades</option><option>Fundamental</option><option>Infantil</option><option>EJA</option><option>Integral</option></select>
+    <button class="btn bp" style="margin-left:auto" onclick="openModal('modal-aluno')">+ Cadastrar aluno</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th style="padding-left:16px">Aluno</th><th>Matricula</th><th>Turma</th><th>Modalidade</th><th>NEE</th><th>Responsavel</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        <tr><td style="padding-left:16px;font-weight:500">Ana Clara Ferreira</td><td style="font-family:'DM Mono',monospace">2025001</td><td>3 Ano A</td><td><span class="b bt">Fund.</span></td><td><span class="b bk">Nao</span></td><td>Carla Ferreira</td><td><span class="b bg2">Ativo</span></td><td><span class="ca">Editar</span></td></tr>
+        <tr><td style="padding-left:16px;font-weight:500">Beatriz Santos Lima</td><td style="font-family:'DM Mono',monospace">2025002</td><td>Pre-escola B</td><td><span class="b bo">Infantil</span></td><td><span class="b br">TEA</span></td><td>Marcos Lima</td><td><span class="b bg2">Ativo</span></td><td><span class="ca">Editar</span></td></tr>
+        <tr><td style="padding-left:16px;font-weight:500">Carlos Eduardo Neto</td><td style="font-family:'DM Mono',monospace">2025003</td><td>EJA I</td><td><span class="b bv">EJA</span></td><td><span class="b bk">Nao</span></td><td>Joao Neto</td><td><span class="b bg2">Ativo</span></td><td><span class="ca">Editar</span></td></tr>
+        <tr><td style="padding-left:16px;font-weight:500">Daniela Rocha Melo</td><td style="font-family:'DM Mono',monospace">2025004</td><td>4 Ano A — Integral</td><td><span class="b bpk">Integral</span></td><td><span class="b by">TDAH</span></td><td>Silvia Melo</td><td><span class="b bg2">Ativo</span></td><td><span class="ca">Editar</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     RESPONSAVEL
+════════════════════════════════════════ -->
+<div class="panel" id="p-resp-visao">
+  <div class="fban">
+    <div class="fbav">ME</div>
+    <div class="fbi">
+      <strong>Maria Eduarda Costa Lima</strong>
+      <span>Matricula 2025001 · 3 Ano A · E.M. Castro Alves · Turno Manha · Fundamental I</span>
+    </div>
+  </div>
+  <div class="sr c3">
+    <div class="sc"><div class="sl">Frequencia no ano</div><div class="sv" style="color:var(--green)">87%</div><div class="ss up">Acima do minimo (75%)</div></div>
+    <div class="sc"><div class="sl">Faltas registradas</div><div class="sv" style="color:var(--red)">8</div><div class="ss">De 60 aulas realizadas</div></div>
+    <div class="sc"><div class="sl">Ocorrencias</div><div class="sv">1</div><div class="ss">Este mes</div></div>
+  </div>
+  <div class="sr c2g">
+    <div class="card">
+      <div class="ch"><div><div class="ct">Notas por Disciplina — 1 Bimestre</div><div class="cs">Cada disciplina e avaliada de forma independente</div></div></div>
+      <table><thead><tr><th>Disciplina</th><th>Professor</th><th>Nota</th><th>Situacao</th></tr></thead><tbody>
+        <tr><td>Matematica</td><td>Maria Silva</td><td><span class="mv mok">8.2</span></td><td><span class="b bg2">Aprovado</span></td></tr>
+        <tr><td>Portugues</td><td>Ana Beatriz</td><td><span class="mv mok">7.5</span></td><td><span class="b bg2">Aprovado</span></td></tr>
+        <tr><td>Ciencias</td><td>Carlos Lima</td><td><span class="mv mw">6.8</span></td><td><span class="b by">Atencao</span></td></tr>
+        <tr><td>Historia</td><td>Fernanda Rocha</td><td><span class="mv mok">8.9</span></td><td><span class="b bg2">Aprovado</span></td></tr>
+        <tr><td>Geografia</td><td>Paulo Gomes</td><td><span class="mv mw">6.2</span></td><td><span class="b by">Atencao</span></td></tr>
+        <tr><td>Ed. Fisica</td><td>Roberto Dias</td><td><span class="mv mok">9.0</span></td><td><span class="b bg2">Aprovado</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="ct">Frequencia Mensal</div><div class="cs">Percentual de presenca por mes</div></div></div>
+      <div class="bc">
+        <div class="bcc"><div class="bcv">92%</div><div class="bcb" style="height:88px;background:var(--purple)"></div><div class="bcl">Fev</div></div>
+        <div class="bcc"><div class="bcv">88%</div><div class="bcb" style="height:74px;background:var(--purple)"></div><div class="bcl">Mar</div></div>
+        <div class="bcc"><div class="bcv">—</div><div class="bcb" style="height:6px;background:var(--border)"></div><div class="bcl">Abr</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ── ROLES CONFIG ──
+const ROLES = {
+  'prof-fund':{label:'Professor — Fundamental',initials:'MS',name:'Maria Silva Santos',email:'maria@educavix.edu.br',badge:'background:var(--pri-l);color:var(--pri)',
+    nav:[{sec:'Fundamental',items:[{id:'fund-visao',lbl:'Visao Geral'},{id:'fund-presenca',lbl:'Presenca'},{id:'fund-notas',lbl:'Notas'},{id:'fund-diario',lbl:'Diario de Classe'},{id:'fund-cal',lbl:'Calendario Letivo'}]}],
+    def:{p:'fund-visao',t:'Visao Geral',s:'Professor do Ensino Fundamental'}},
+  'prof-inf':{label:'Professor — Infantil',initials:'CB',name:'Claudia Barros',email:'claudia@educavix.edu.br',badge:'background:var(--tl);color:var(--teal)',
+    nav:[{sec:'Educacao Infantil',items:[{id:'inf-visao',lbl:'Visao Geral'},{id:'inf-presenca',lbl:'Presenca'},{id:'inf-diario',lbl:'Registro de Atividade'},{id:'inf-escrita',lbl:'Nivel de Escrita'},{id:'inf-parecer',lbl:'Parecer Descritivo'},{id:'fund-cal',lbl:'Calendario Letivo'}]}],
+    def:{p:'inf-visao',t:'Visao Geral',s:'Professor da Educacao Infantil'}},
+  'prof-eja':{label:'Professor — EJA',initials:'PG',name:'Paulo Gomes',email:'paulo@educavix.edu.br',badge:'background:var(--pl);color:var(--purple)',
+    nav:[{sec:'EJA',items:[{id:'eja-visao',lbl:'Visao Geral'},{id:'eja-presenca',lbl:'Presenca'},{id:'eja-diario',lbl:'Diario de Classe'},{id:'fund-cal',lbl:'Calendario Letivo'}]}],
+    def:{p:'eja-visao',t:'Visao Geral EJA',s:'Educacao de Jovens e Adultos'}},
+  'admin':{label:'Administrador',initials:'CA',name:'Carlos Administrador',email:'admin@educavix.edu.br',badge:'background:var(--gl);color:var(--green)',
+    nav:[{sec:'Secretaria',items:[
+      {id:'admin-visao',    lbl:'Dashboard'},
+      {id:'admin-escolas',  lbl:'Escolas'},
+      {id:'admin-usuarios', lbl:'Usuarios'},
+      {id:'admin-vinculos', lbl:'Vinculos e Acessos'},
+      {id:'admin-cal',      lbl:'Calendario Letivo'},
+    ]}],
+    def:{p:'admin-visao',t:'Dashboard Administrativo',s:'Secretaria Municipal de Educacao'}},
+  'diretor':{label:'Diretor',initials:'JP',name:'Joao Pedro Lopes',email:'diretor@educavix.edu.br',badge:'background:var(--yl);color:var(--yellow)',
+    nav:[{sec:'Escola',items:[{id:'dir-visao',lbl:'Dashboard'},{id:'dir-alunos',lbl:'Cadastro de Alunos'}]}],
+    def:{p:'dir-visao',t:'Painel do Diretor',s:'E.M. Castro Alves'}},
+  'resp':{label:'Responsavel',initials:'AL',name:'Ana Lima Costa',email:'ana@gmail.com',badge:'background:var(--pl);color:var(--purple)',
+    nav:[{sec:'Minha Filha',items:[{id:'resp-visao',lbl:'Resumo'}]}],
+    def:{p:'resp-visao',t:'Portal do Responsavel',s:'Maria Eduarda Costa Lima'}}
+};
+
+let curRole='prof-fund';
+function setRole(btn){document.querySelectorAll('.rc').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curRole=btn.dataset.role;document.getElementById('l-email').value=curRole+'@educavix.edu.br';}
+
+function doLogin(){
+  const r=ROLES[curRole];
+  document.getElementById('login').style.display='none';
+  document.getElementById('app').style.display='flex';
+  const badge=document.getElementById('sb-badge');badge.textContent=r.label;badge.style.cssText=r.badge;
+  document.getElementById('sb-av').textContent=r.initials;
+  document.getElementById('sb-name').textContent=r.name;
+  document.getElementById('sb-email').textContent=r.email;
+  const navEl=document.getElementById('sb-nav');navEl.innerHTML='';
+  r.nav.forEach(g=>{
+    const grp=document.createElement('div');grp.className='ng';
+    grp.innerHTML=`<div class="ngl">${g.sec}</div>`;
+    g.items.forEach(item=>{
+      const btn=document.createElement('button');btn.className='ni';btn.dataset.panel=item.id;
+      btn.innerHTML=`<span style="width:20px;text-align:center;font-size:11px;color:var(--t3)">-</span>${item.lbl}`;
+      btn.onclick=()=>nav(item.id,item.lbl);grp.appendChild(btn);
+    });navEl.appendChild(grp);
+  });
+  setupDynamic();
+  nav(r.def.p,r.def.t,r.def.s);
+}
+
+function doLogout(){document.getElementById('app').style.display='none';document.getElementById('login').style.display='flex';}
+
+function nav(pid,title,sub){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const p=document.getElementById('p-'+pid);if(p)p.classList.add('on');
+  const n=document.querySelector(`[data-panel="${pid}"]`);if(n)n.classList.add('on');
+  if(title)document.getElementById('tt').textContent=title;
+  if(sub)document.getElementById('ts').textContent=sub;
+}
+
+function openModal(id){document.getElementById(id).classList.add('on');}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+
+// ── CALENDARIO ──
+const calEvents={
+  '2025-04-01':'letivo','2025-04-02':'letivo','2025-04-03':'letivo','2025-04-04':'letivo',
+  '2025-04-07':'letivo','2025-04-08':'letivo','2025-04-09':'letivo','2025-04-10':'letivo','2025-04-11':'letivo',
+  '2025-04-14':'letivo','2025-04-15':'letivo','2025-04-16':'letivo','2025-04-17':'letivo','2025-04-18':'feriado',
+  '2025-04-21':'feriado',
+  '2025-04-22':'letivo','2025-04-23':'letivo','2025-04-24':'letivo',
+  '2025-04-25':'reuniao',
+  '2025-04-28':'letivo','2025-04-29':'letivo','2025-04-30':'letivo',
+};
+const MONTHS=['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let calY=2025,calM=3;
+
+function renderCal(){
+  document.getElementById('cal-title').textContent=`${MONTHS[calM]} ${calY}`;
+  const head=document.getElementById('cal-head');
+  head.innerHTML=['Dom','Seg','Ter','Qua','Qui','Sex','Sab'].map(d=>`<div class="cal-dh">${d}</div>`).join('');
+  const grid=document.getElementById('cal-grid');grid.innerHTML='';
+  const first=new Date(calY,calM,1).getDay();
+  const days=new Date(calY,calM+1,0).getDate();
+  for(let i=0;i<first;i++){const d=document.createElement('div');d.className='cal-day vazio';grid.appendChild(d);}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');
+    const key=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dow=new Date(calY,calM,d).getDay();
+    let cls='cal-day ';
+    if(dow===0||dow===6)cls+='fds';
+    else if(calEvents[key])cls+=calEvents[key];
+    else cls+='letivo';
+    el.className=cls;el.textContent=d;
+    grid.appendChild(el);
+  }
+}
+function calPrev(){calM--;if(calM<0){calM=11;calY--;}renderCal();}
+function calNext(){calM++;if(calM>11){calM=0;calY++;}renderCal();}
+
+// ── BLOQUEIO DIA NAO LETIVO ──
+function checkDiaLetivo(val,fieldId){
+  if(!val)return;
+  const date=new Date(val+'T12:00:00');
+  const dow=date.getDay();
+  const key=val;
+  let blocked=false,tipo='',desc='';
+  if(dow===0||dow===6){blocked=true;tipo='Sabado / Domingo';desc='Dias de fim de semana nao sao dias letivos.';}
+  else if(calEvents[key]==='feriado'){blocked=true;tipo='Feriado';desc='Esta data foi cadastrada como feriado no calendario letivo da secretaria.';}
+  else if(calEvents[key]==='recesso'){blocked=true;tipo='Recesso';desc='Esta data faz parte do periodo de recesso escolar.';}
+  else if(calEvents[key]==='ferias'){blocked=true;tipo='Ferias';desc='Esta data faz parte do periodo de ferias escolares.';}
+  if(blocked){
+    document.getElementById('bl-title').textContent=`Dia nao letivo — ${tipo}`;
+    document.getElementById('bl-sub').textContent=desc+' Selecione uma data letiva para registrar a aula.';
+    const badge=document.getElementById('bl-badge');
+    badge.textContent=tipo;badge.className='block-badge '+(tipo==='Feriado'?'br':tipo==='Recesso'||tipo==='Ferias'?'by':'bk');
+    openModal('modal-bloqueio');
+    document.getElementById(fieldId).value='';
+  }
+}
+
+// ── PRESENCA ──
+const alunos=['Ana Clara Ferreira','Beatriz Santos Lima','Carlos Eduardo Neto','Daniel Mendes Souza','Eduardo Ramos Costa','Fernanda Lima Dias','Gabriel Alves Cruz','Helena Souza Pires','Igor Rocha Santos','Juliana Pereira Lima','Lucas Mendes Silva','Maria Eduarda Costa','Natalia Rocha Vieira','Otavio Freitas Neto','Paula Nascimento','Ricardo Silva Melo','Sabrina Costa Dias','Thiago Lopes Faria'];
+const ps={};alunos.forEach((_,i)=>{ps[i]=Math.random()>.12;});
+function renderAlunos(){
+  const el=document.getElementById('alist');if(!el)return;
+  const pre=Object.values(ps).filter(Boolean).length;
+  document.getElementById('psum').innerHTML=`<b>${alunos.length}</b> alunos &nbsp;· <span style="color:var(--green);font-weight:600">${pre} presentes</span> · <span style="color:var(--red);font-weight:600">${alunos.length-pre} ausentes</span>`;
+  el.innerHTML='';
+  alunos.forEach((nome,i)=>{
+    const p=ps[i];const d=document.createElement('div');d.className=`arow ${p?'p':'f'}`;
+    d.innerHTML=`<div class="an">${String(i+1).padStart(2,'0')}</div><div class="anome">${nome}</div><div class="atog"><button class="ptb ${p?'pon':''}" onclick="setP(${i},true)">Presente</button><button class="ptb ${!p?'fon':''}" onclick="setP(${i},false)">Falta</button></div>`;
+    el.appendChild(d);
+  });
+}
+function setP(i,v){ps[i]=v;renderAlunos();}
+function setAll(v){alunos.forEach((_,i)=>{ps[i]=v;});renderAlunos();}
+
+// ── NOTAS ──
+const nd=[{n:'Ana Clara Ferreira',n1:7.5,n2:8.0,n3:6.5},{n:'Beatriz Santos Lima',n1:9.0,n2:8.5,n3:9.5},{n:'Carlos Eduardo Neto',n1:5.0,n2:4.5,n3:6.0},{n:'Daniel Mendes',n1:8.0,n2:7.0,n3:8.5},{n:'Eduardo Ramos',n1:6.5,n2:7.5,n3:7.0},{n:'Fernanda Lima',n1:9.5,n2:9.0,n3:10.}];
+function med(a){return((a.n1*4+a.n2*2+a.n3*4)/10).toFixed(1);}
+function renderNotas(){
+  const tb=document.getElementById('notas-tb');if(!tb)return;tb.innerHTML='';
+  nd.forEach((a,i)=>{
+    const m=parseFloat(med(a));const cls=m>=7?'mok':m>=5?'mw':'mf';
+    const sit=m>=7?'<span class="b bg2">Aprovado</span>':m>=5?'<span class="b by">Recuperacao</span>':'<span class="b br">Reprovado</span>';
+    tb.innerHTML+=`<tr><td style="padding-left:16px;font-weight:500">${a.n}</td><td><input class="ni2" type="number" min="0" max="10" step="0.5" value="${a.n1}" onchange="upN(${i},'n1',this.value)"></td><td><input class="ni2" type="number" min="0" max="10" step="0.5" value="${a.n2}" onchange="upN(${i},'n2',this.value)"></td><td><input class="ni2" type="number" min="0" max="10" step="0.5" value="${a.n3}" onchange="upN(${i},'n3',this.value)"></td><td><span class="mv ${cls}">${m}</span></td><td>${sit}</td></tr>`;
+  });
+}
+function upN(i,f,v){nd[i][f]=parseFloat(v)||0;renderNotas();}
+
+// ── NIVEL DE ESCRITA ──
+const nivEscrita=['Pre-silabico','Silabico s/VS','Silabico c/VS','Silabico-Alfabetico','Alfabetico'];
+const infantilAlunos=['Alice Moreira','Breno Costa','Carolina Lima','Diego Ramos','Erika Souza','Felipe Dias','Gabriela Neto','Henrique Alves','Isabella Cruz','Jose Oliveira','Karla Mendes','Lucas Barros'];
+const escritaState={};infantilAlunos.forEach((a,i)=>{escritaState[i]=Math.floor(Math.random()*5);});
+function renderEscrita(){
+  const el=document.getElementById('escrita-list');if(!el)return;el.innerHTML='';
+  infantilAlunos.forEach((nome,i)=>{
+    const d=document.createElement('div');d.className='escrita-row';
+    const opts=nivEscrita.map((n,j)=>`<button class="eo-btn ${escritaState[i]===j?'on':''}" onclick="setEscrita(${i},${j})">${n}</button>`).join('');
+    d.innerHTML=`<div class="escrita-nome">${nome}</div><div class="escrita-opts">${opts}</div>`;
+    el.appendChild(d);
+  });
+}
+function setEscrita(i,v){escritaState[i]=v;renderEscrita();}
+
+// ── PARECER DESCRITIVO INFANTIL ──
+const campos6=['O eu, o outro e nos','Corpo, gestos e movimentos','Tracos, sons, cores e formas','Escuta, fala, pensamento','Espacos, tempos, quantidades','Eu e a natureza'];
+const nivDesenv=['Iniciando','Em desenvolvimento','Consolidado'];
+function renderParecer(){
+  const el=document.getElementById('parecer-list');if(!el)return;el.innerHTML='';
+  infantilAlunos.slice(0,4).forEach((nome,i)=>{
+    const div=document.createElement('div');div.className='escala-aluno';
+    let camposHtml=campos6.map(c=>`
+      <div class="campo-exp">
+        <div class="ce-label">${c}</div>
+        <div class="ce-opts">
+          ${nivDesenv.map((n,j)=>`<button class="ce-btn ${j===Math.floor(Math.random()*3)?['ini','dev','con'][j]:''}" onclick="this.parentNode.querySelectorAll('.ce-btn').forEach(b=>b.className='ce-btn');this.className='ce-btn ${['ini','dev','con'][j]}'">${n}</button>`).join('')}
+        </div>
+      </div>`).join('');
+    div.innerHTML=`<div class="ea-head"><div class="ea-nome">${nome}</div><span class="b bk" style="font-size:10px">1 Bimestre 2025</span></div>${camposHtml}<div class="fg" style="margin-top:10px"><label>Observacao livre</label><textarea rows="2" placeholder="Descreva o desenvolvimento geral da crianca neste bimestre..."></textarea></div>`;
+    el.appendChild(div);
+  });
+}
+
+function setupDynamic(){
+  renderAlunos();renderNotas();renderCal();renderEscrita();renderParecer();
+  renderAlunosInf();renderAlunosEja();
+  renderEscolas();renderUsuarios();renderVinculos();
+}
+
+// ═══════════════════════════════════════════
+// DADOS BASE
+// ═══════════════════════════════════════════
+const DB = {
+  escolas: [
+    {id:1, nome:'E.M. Castro Alves', inep:'26010001', tipo:'Municipal', modalidades:['Fund.I','Infantil'], turnos:['Manha','Tarde'], diretor:'Joao Pedro Lopes', alunos:612, status:'Ativo', tel:'(81) 3333-1001', email:'castro.alves@edu.municipio.gov.br', bairro:'Centro'},
+    {id:2, nome:'E.M. Rui Barbosa',  inep:'26010002', tipo:'Municipal', modalidades:['Fund.I','EJA'],     turnos:['Manha','Noite'], diretor:'Sandra Melo Costa', alunos:448, status:'Ativo', tel:'(81) 3333-1002', email:'rui.barbosa@edu.municipio.gov.br', bairro:'Boa Vista'},
+    {id:3, nome:'E.M. Santos Dumont',inep:'26010003', tipo:'Municipal', modalidades:['Fund.I','Integral'], turnos:['Integral'],     diretor:'Marcos Araujo',    alunos:390, status:'Ativo', tel:'(81) 3333-1003', email:'santos.dumont@edu.municipio.gov.br', bairro:'Campina'},
+    {id:4, nome:'E.M. Tiradentes',   inep:'26010004', tipo:'Municipal', modalidades:['Fund.I','Infantil'], turnos:['Manha','Tarde'], diretor:'(vago)',            alunos:320, status:'Ativo', tel:'(81) 3333-1004', email:'tiradentes@edu.municipio.gov.br', bairro:'Nordeste'},
+  ],
+
+  usuarios: [
+    {id:1, nome:'Maria Silva Santos',  email:'maria@educavix.edu.br',    role:'PROF_FUNDAMENTAL', escola:'E.M. Castro Alves', contrato:'Efetivo',      acesso:'Hoje, 07:42', status:'Ativo',   formacao:'Licenciatura plena', area:'Matematica'},
+    {id:2, nome:'Claudia Barros',      email:'claudia@educavix.edu.br',  role:'PROF_INFANTIL',    escola:'E.M. Castro Alves', contrato:'Efetivo',      acesso:'Hoje, 07:10', status:'Ativo',   formacao:'Pedagogia',          area:'Ed. Infantil'},
+    {id:3, nome:'Paulo Gomes',         email:'paulo@educavix.edu.br',    role:'PROF_EJA',         escola:'E.M. Rui Barbosa',  contrato:'Contratado',   acesso:'Ontem',       status:'Ativo',   formacao:'Licenciatura plena', area:'Lingua Portuguesa'},
+    {id:4, nome:'Fernanda Rocha',      email:'fernanda@educavix.edu.br', role:'PROF_FUNDAMENTAL', escola:'E.M. Castro Alves', contrato:'Efetivo',      acesso:'29/03',       status:'Ativo',   formacao:'Licenciatura plena', area:'Historia'},
+    {id:5, nome:'Roberto Dias',        email:'roberto@educavix.edu.br',  role:'PROF_FUNDAMENTAL', escola:'E.M. Santos Dumont',contrato:'Substituto',   acesso:'—',           status:'Inativo', formacao:'Normal Superior',    area:'Ed. Fisica'},
+    {id:6, nome:'Joao Pedro Lopes',    email:'joao@educavix.edu.br',     role:'DIRETOR',          escola:'E.M. Rui Barbosa',  contrato:'Efetivo',      acesso:'Ontem',       status:'Ativo',   formacao:'Pedagogia',          area:'Gestao Escolar'},
+    {id:7, nome:'Carla Mendonca',      email:'carla@educavix.edu.br',    role:'COORDENADOR',      escola:'E.M. Castro Alves', contrato:'Efetivo',      acesso:'29/03',       status:'Ativo',   formacao:'Pos-graduacao',      area:'Coordenacao Ped.'},
+    {id:8, nome:'Carlos Administrador',email:'admin@educavix.edu.br',    role:'ADMINISTRADOR',    escola:'Secretaria',        contrato:'Efetivo',      acesso:'Hoje, 08:00', status:'Ativo',   formacao:'—',                  area:'—'},
+    {id:9, nome:'Ana Lima Costa',      email:'ana@gmail.com',            role:'RESPONSAVEL',      escola:'—',                 contrato:'—',            acesso:'28/03',       status:'Ativo',   formacao:'—',                  area:'—'},
+  ],
+
+  vinculos: [
+    {id:1, usuario:'Maria Silva Santos',  role:'PROF_FUNDAMENTAL', escola:'E.M. Castro Alves',  turma:'3 Ano A', disciplina:'Matematica',      tipo:'Titular',    inicio:'03/02/2025', fim:'Dec/2025', ativo:true},
+    {id:2, usuario:'Maria Silva Santos',  role:'PROF_FUNDAMENTAL', escola:'E.M. Castro Alves',  turma:'3 Ano B', disciplina:'Matematica',      tipo:'Titular',    inicio:'03/02/2025', fim:'Dec/2025', ativo:true},
+    {id:3, usuario:'Maria Silva Santos',  role:'PROF_FUNDAMENTAL', escola:'E.M. Castro Alves',  turma:'4 Ano A', disciplina:'Matematica',      tipo:'Titular',    inicio:'03/02/2025', fim:'Dec/2025', ativo:true},
+    {id:4, usuario:'Claudia Barros',      role:'PROF_INFANTIL',    escola:'E.M. Castro Alves',  turma:'Pre-escola B', disciplina:'Regente',   tipo:'Titular',    inicio:'03/02/2025', fim:'Dec/2025', ativo:true},
+    {id:5, usuario:'Paulo Gomes',         role:'PROF_EJA',         escola:'E.M. Rui Barbosa',   turma:'EJA I',   disciplina:'Lingua Port.',   tipo:'Titular',    inicio:'03/02/2025', fim:'Jun/2025', ativo:true},
+    {id:6, usuario:'Fernanda Rocha',      role:'PROF_FUNDAMENTAL', escola:'E.M. Castro Alves',  turma:'5 Ano A', disciplina:'Historia',        tipo:'Titular',    inicio:'03/02/2025', fim:'Dec/2025', ativo:true},
+    {id:7, usuario:'Roberto Dias',        role:'PROF_FUNDAMENTAL', escola:'E.M. Santos Dumont', turma:'4 Ano B', disciplina:'Ed. Fisica',      tipo:'Substituto', inicio:'10/03/2025', fim:'30/06/2025', ativo:false},
+  ],
+};
+
+const ROLE_LABELS = {
+  PROF_FUNDAMENTAL:'Prof. Fundamental', PROF_INFANTIL:'Prof. Infantil',
+  PROF_EJA:'Prof. EJA', ADMINISTRADOR:'Administrador',
+  DIRETOR:'Diretor', COORDENADOR:'Coordenador', RESPONSAVEL:'Responsavel'
+};
+const ROLE_BADGE = {
+  PROF_FUNDAMENTAL:'bb', PROF_INFANTIL:'bt', PROF_EJA:'bv',
+  ADMINISTRADOR:'bg2', DIRETOR:'by', COORDENADOR:'bo', RESPONSAVEL:'bv'
+};
+
+// ═══════════════════════════════════════════
+// ESCOLAS
+// ═══════════════════════════════════════════
+function renderEscolas(){
+  const tb = document.getElementById('escolas-tbody'); if(!tb) return;
+  tb.innerHTML = '';
+  DB.escolas.forEach(e => {
+    const mods = e.modalidades.map(m=>`<span class="b bt" style="font-size:10px;margin-right:3px">${m}</span>`).join('');
+    tb.innerHTML += `<tr>
+      <td style="padding-left:16px;font-weight:600">${e.nome}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--t2)">${e.inep}</td>
+      <td>${mods}</td>
+      <td style="font-size:12px;color:var(--t2)">${e.turnos.join(', ')}</td>
+      <td style="font-size:12px">${e.diretor}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:13px">${e.alunos}</td>
+      <td><span class="b bg2">${e.status}</span></td>
+      <td><span class="ca" onclick="editarEscola(${e.id})">Editar</span></td>
+    </tr>`;
+  });
+}
+
+function editarEscola(id){
+  const e = DB.escolas.find(x=>x.id===id);
+  document.getElementById('escola-modal-title').textContent = 'Editar Escola — ' + e.nome;
+  document.getElementById('esc-nome').value  = e.nome;
+  document.getElementById('esc-inep').value  = e.inep;
+  document.getElementById('esc-email').value = e.email;
+  document.getElementById('esc-tel').value   = e.tel;
+  openModal('modal-escola');
+}
+
+function salvarEscola(){
+  const nome = document.getElementById('esc-nome').value.trim();
+  const inep = document.getElementById('esc-inep').value.trim();
+  if(!nome){ alert('Informe o nome da escola.'); return; }
+  const nova = {
+    id: DB.escolas.length + 1,
+    nome, inep: inep || '—', tipo:'Municipal',
+    modalidades:['Fund.I'], turnos:['Manha','Tarde'],
+    diretor:'(a definir)', alunos:0, status:'Ativo',
+    tel: document.getElementById('esc-tel').value,
+    email: document.getElementById('esc-email').value,
+    bairro:'—'
+  };
+  DB.escolas.push(nova);
+  renderEscolas();
+  closeModal('modal-escola');
+  mostrarOk('Escola cadastrada!', `"${nome}" foi adicionada a rede municipal com sucesso.`);
+  // Limpar form
+  ['esc-nome','esc-inep','esc-cnpj','esc-tel','esc-email','esc-cep','esc-end','esc-num','esc-bairro'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.value='';
+  });
+}
+
+// ═══════════════════════════════════════════
+// USUARIOS
+// ═══════════════════════════════════════════
+function renderUsuarios(){
+  const tb = document.getElementById('usuarios-tbody'); if(!tb) return;
+  tb.innerHTML = '';
+  DB.usuarios.forEach(u => {
+    const bcls = ROLE_BADGE[u.role] || 'bk';
+    const lbl  = ROLE_LABELS[u.role] || u.role;
+    const stcls = u.status === 'Ativo' ? 'bg2' : 'br';
+    tb.innerHTML += `<tr>
+      <td style="padding-left:16px;font-weight:500">${u.nome}</td>
+      <td style="font-size:12px;color:var(--t2)">${u.email}</td>
+      <td><span class="b ${bcls}">${lbl}</span></td>
+      <td style="font-size:12px">${u.escola}</td>
+      <td style="font-size:12px;color:var(--t3)">${u.acesso}</td>
+      <td><span class="b ${stcls}">${u.status}</span></td>
+      <td style="display:flex;gap:6px">
+        <span class="ca" onclick="editarUsuario(${u.id})">Editar</span>
+        <span style="color:var(--t3);font-size:12px">|</span>
+        <span class="ca" style="color:var(--red)" onclick="toggleStatusUsuario(${u.id})">
+          ${u.status==='Ativo'?'Desativar':'Ativar'}
+        </span>
+      </td>
+    </tr>`;
+  });
+}
+
+function editarUsuario(id){
+  const u = DB.usuarios.find(x=>x.id===id);
+  document.getElementById('usuario-modal-title').textContent = 'Editar Usuario — ' + u.nome;
+  document.getElementById('usr-nome').value  = u.nome;
+  document.getElementById('usr-email').value = u.email;
+  document.getElementById('usr-role').value  = u.role;
+  atualizarCamposRole();
+  openModal('modal-usuario');
+}
+
+function toggleStatusUsuario(id){
+  const u = DB.usuarios.find(x=>x.id===id);
+  u.status = u.status === 'Ativo' ? 'Inativo' : 'Ativo';
+  renderUsuarios();
+}
+
+function salvarUsuario(){
+  const nome  = document.getElementById('usr-nome').value.trim();
+  const email = document.getElementById('usr-email').value.trim();
+  const role  = document.getElementById('usr-role').value;
+  if(!nome||!email||!role){ alert('Preencha nome, e-mail e perfil.'); return; }
+  const novo = {
+    id: DB.usuarios.length+1, nome, email, role,
+    escola: document.getElementById('usr-escola-gestor')?.value || '—',
+    contrato: document.getElementById('usr-contrato')?.value || '—',
+    acesso:'Nunca', status:'Ativo',
+    formacao: document.getElementById('usr-formacao')?.value || '—',
+    area: document.getElementById('usr-area')?.value || '—',
+  };
+  DB.usuarios.push(novo);
+  renderUsuarios();
+  closeModal('modal-usuario');
+  mostrarOk('Usuario criado!', `Acesso criado para ${nome}. ${document.getElementById('usr-senha-tipo').value==='auto'?'Senha enviada para o e-mail institucional.':'Senha definida manualmente.'}`);
+}
+
+function atualizarCamposRole(){
+  const role = document.getElementById('usr-role').value;
+  document.getElementById('campos-professor').style.display  = role.startsWith('PROF_')  ? 'block' : 'none';
+  document.getElementById('campos-gestor').style.display     = ['DIRETOR','COORDENADOR'].includes(role) ? 'block' : 'none';
+  document.getElementById('campos-responsavel').style.display = role === 'RESPONSAVEL' ? 'block' : 'none';
+}
+
+function toggleSenha(){
+  const tipo = document.getElementById('usr-senha-tipo').value;
+  document.getElementById('campo-senha').style.display = tipo === 'manual' ? 'block' : 'none';
+}
+
+// ═══════════════════════════════════════════
+// VINCULOS
+// ═══════════════════════════════════════════
+const TURMAS_POR_ESCOLA = {
+  '1': ['3 Ano A','3 Ano B','4 Ano A','4 Ano B','5 Ano A','Pre-escola B','Creche II'],
+  '2': ['5 Ano A','5 Ano B','EJA I','EJA II'],
+  '3': ['4 Ano A — Integral','4 Ano B — Integral','5 Ano A — Integral'],
+};
+const DISCIPLINAS_POR_TURMA = {
+  'Pre-escola B': ['Regente (turno completo)'],
+  'Creche II':    ['Regente (turno completo)'],
+  'EJA I':        ['Lingua Portuguesa','Matematica','Ciencias','Historia e Geografia'],
+  'EJA II':       ['Lingua Portuguesa','Matematica','Ciencias','Historia e Geografia'],
+  '_default':     ['Matematica','Lingua Portuguesa','Ciencias','Historia','Geografia','Ed. Fisica','Arte','Ingles'],
+};
+
+function atualizarTurmas(){
+  const eid = document.getElementById('vinc-escola').value;
+  const sel = document.getElementById('vinc-turma');
+  sel.innerHTML = '<option value="">— Selecionar turma —</option>';
+  (TURMAS_POR_ESCOLA[eid]||[]).forEach(t=>{
+    sel.innerHTML += `<option value="${t}">${t}</option>`;
+  });
+  document.getElementById('vinc-disciplina').innerHTML = '<option>— Selecione a turma primeiro —</option>';
+}
+
+function atualizarDisciplinas(){
+  const t   = document.getElementById('vinc-turma').value;
+  const sel = document.getElementById('vinc-disciplina');
+  const list = DISCIPLINAS_POR_TURMA[t] || DISCIPLINAS_POR_TURMA['_default'];
+  sel.innerHTML = '<option value="">— Selecionar —</option>';
+  list.forEach(d => sel.innerHTML += `<option value="${d}">${d}</option>`);
+}
+
+function criarVinculo(){
+  const usr  = document.getElementById('vinc-usuario');
+  const esc  = document.getElementById('vinc-escola');
+  const tur  = document.getElementById('vinc-turma');
+  const dis  = document.getElementById('vinc-disciplina');
+  if(!usr.value||!esc.value||!tur.value||!dis.value){
+    alert('Preencha todos os campos do vinculo.'); return;
+  }
+  const nomeUsuario = usr.options[usr.selectedIndex].text.split(' — ')[0];
+  const nomeEscola  = esc.options[esc.selectedIndex].text;
+  const u = DB.usuarios.find(x=>x.nome===nomeUsuario);
+  DB.vinculos.push({
+    id: DB.vinculos.length+1,
+    usuario: nomeUsuario,
+    role: u ? u.role : 'PROF_FUNDAMENTAL',
+    escola: nomeEscola,
+    turma: tur.value,
+    disciplina: dis.value,
+    tipo:'Titular',
+    inicio: new Date().toLocaleDateString('pt-BR'),
+    fim:'Dez/2025',
+    ativo: true
+  });
+  renderVinculos();
+  // Resetar selects
+  usr.value=''; esc.value=''; tur.innerHTML='<option>— Selecione a escola primeiro —</option>';
+  dis.innerHTML='<option>— Selecione a turma primeiro —</option>';
+  mostrarOk('Vinculo criado!', `${nomeUsuario} vinculado(a) a turma ${tur.value} — ${dis.value} em ${nomeEscola}.`);
+}
+
+function filtrarVinculos(escola){
+  renderVinculos(escola);
+}
+
+function renderVinculos(filtroEscola){
+  const el = document.getElementById('vinculos-list'); if(!el) return;
+  el.innerHTML='';
+  const lista = DB.vinculos.filter(v => !filtroEscola || v.escola===filtroEscola);
+  if(!lista.length){
+    el.innerHTML='<div style="padding:20px;text-align:center;color:var(--t3);font-size:13px">Nenhum vinculo encontrado.</div>';
+    return;
+  }
+  lista.forEach(v=>{
+    const bcls = ROLE_BADGE[v.role]||'bk';
+    const lbl  = ROLE_LABELS[v.role]||v.role;
+    const stcls = v.ativo ? 'bg2' : 'br';
+    const stlbl = v.ativo ? 'Ativo' : 'Encerrado';
+    el.innerHTML += `
+    <div style="display:flex;align-items:center;gap:10px;padding:11px 14px;
+      background:var(--white);border:1px solid var(--border);border-radius:9px;
+      margin-bottom:7px;${!v.ativo?'opacity:.6':''}">
+      <div style="min-width:0;flex:1">
+        <div style="font-size:13px;font-weight:600;margin-bottom:3px">${v.usuario}</div>
+        <div style="font-size:11px;color:var(--t2)">${v.escola} &nbsp;·&nbsp; <b>${v.turma}</b> &nbsp;·&nbsp; ${v.disciplina}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+        <span class="b ${bcls}" style="font-size:10px">${lbl}</span>
+        <span style="font-size:10px;color:var(--t3)">${v.tipo} · ${v.inicio} → ${v.fim}</span>
+      </div>
+      <span class="b ${stcls}" style="font-size:10px;flex-shrink:0">${stlbl}</span>
+      <span class="ca" style="font-size:12px;flex-shrink:0;color:var(--red)"
+        onclick="encerrarVinculo(${v.id})">${v.ativo?'Encerrar':''}</span>
+    </div>`;
+  });
+}
+
+function encerrarVinculo(id){
+  const v = DB.vinculos.find(x=>x.id===id);
+  if(v){ v.ativo=false; v.fim=new Date().toLocaleDateString('pt-BR'); }
+  renderVinculos();
+}
+
+// ═══════════════════════════════════════════
+// MODAL OK
+// ═══════════════════════════════════════════
+function mostrarOk(title, msg){
+  document.getElementById('ok-title').textContent = title;
+  document.getElementById('ok-msg').textContent   = msg;
+  openModal('modal-ok');
+}
+
+// ── PRESENCA INFANTIL ──
+const psInf={};infantilAlunos.forEach((_,i)=>{psInf[i]=Math.random()>.08;});
+function renderAlunosInf(){
+  const el=document.getElementById('inf-alist');if(!el)return;
+  const pre=Object.values(psInf).filter(Boolean).length;
+  document.getElementById('inf-psum').innerHTML=`<b>${infantilAlunos.length}</b> criancas &nbsp;· <span style="color:var(--green);font-weight:600">${pre} presentes</span> · <span style="color:var(--red);font-weight:600">${infantilAlunos.length-pre} ausentes</span>`;
+  el.innerHTML='';
+  infantilAlunos.forEach((nome,i)=>{
+    const p=psInf[i];const d=document.createElement('div');d.className=`arow ${p?'p':'f'}`;
+    d.innerHTML=`<div class="an">${String(i+1).padStart(2,'0')}</div><div class="anome">${nome}</div><div class="atog"><button class="ptb ${p?'pon':''}" onclick="setPI(${i},true)">Presente</button><button class="ptb ${!p?'fon':''}" onclick="setPI(${i},false)">Falta</button></div>`;
+    el.appendChild(d);
+  });
+}
+function setPI(i,v){psInf[i]=v;renderAlunosInf();}
+function setAllInf(v){infantilAlunos.forEach((_,i)=>{psInf[i]=v;});renderAlunosInf();}
+
+// ── PRESENCA EJA ──
+const ejaAlunos=['Carlos Eduardo Neto','Fernanda Rodrigues','Gilberto Maia','Helena Vasconcelos','Ione Santos','Jorge Luiz Costa','Karina Pereira','Leandro Carvalho','Marcia Oliveira','Nelson Araujo','Patricia Lima','Renato Souza'];
+const psEja={};ejaAlunos.forEach((_,i)=>{psEja[i]=Math.random()>.18;});
+function renderAlunosEja(){
+  const el=document.getElementById('eja-alist');if(!el)return;
+  const pre=Object.values(psEja).filter(Boolean).length;
+  document.getElementById('eja-psum').innerHTML=`<b>${ejaAlunos.length}</b> alunos &nbsp;· <span style="color:var(--green);font-weight:600">${pre} presentes</span> · <span style="color:var(--red);font-weight:600">${ejaAlunos.length-pre} ausentes</span>`;
+  el.innerHTML='';
+  ejaAlunos.forEach((nome,i)=>{
+    const p=psEja[i];const d=document.createElement('div');d.className=`arow ${p?'p':'f'}`;
+    const justif=!p?`<input style="margin-left:8px;flex:1;padding:4px 9px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;font-family:'Plus Jakarta Sans',sans-serif;outline:none;background:var(--white)" placeholder="Justificativa (opcional)">`:''
+    d.innerHTML=`<div class="an">${String(i+1).padStart(2,'0')}</div><div class="anome" style="min-width:180px">${nome}</div><div class="atog" style="flex:1;align-items:center"><button class="ptb ${p?'pon':''}" onclick="setPE(${i},true)">Presente</button><button class="ptb ${!p?'fon':''}" onclick="setPE(${i},false)">Falta</button>${justif}</div>`;
+    el.appendChild(d);
+  });
+}
+function setPE(i,v){psEja[i]=v;renderAlunosEja();}
+function setAllEja(v){ejaAlunos.forEach((_,i)=>{psEja[i]=v;});renderAlunosEja();}
+</script>
+</body>
+</html>
